@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Resep Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2342;
+  --navy-mid: #1a3a5c;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --teal: #0d9488;
+  --teal-light: #14b8a6;
+  --cream: #faf8f5;
+  --cream-dark: #f0ece4;
+  --ink: #1a1a2e;
+  --ink-mid: #374151;
+  --ink-soft: #6b7280;
+  --green-bg: #ecfdf5;
+  --green-border: #6ee7b7;
+  --red-bg: #fef2f2;
+  --border: #e5e0d8;
+  --shadow: 0 1px 3px rgba(15,35,66,.08), 0 8px 32px rgba(15,35,66,.06);
+  --shadow-lg: 0 4px 6px rgba(15,35,66,.06), 0 20px 60px rgba(15,35,66,.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% -10%, rgba(37,99,235,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(13,148,136,.05) 0%, transparent 60%);
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--navy);
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(15,35,66,.3);
+}
+.logo {
+  font-family: 'DM Serif Display', serif;
+  color: #fff;
+  font-size: 1.25rem;
+  letter-spacing: -.01em;
+}
+.logo span { color: var(--teal-light); }
+.header-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: .72rem;
+  color: rgba(255,255,255,.45);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+/* ── MAIN LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── SECTION CARDS ── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.card-header {
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.card-header .icon {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.card-header h2 {
+  font-family: 'DM Serif Display', serif;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.card-header .badge {
+  margin-left: auto;
+  background: rgba(255,255,255,.15);
+  color: rgba(255,255,255,.8);
+  font-size: .7rem;
+  font-family: 'DM Mono', monospace;
+  padding: .2rem .6rem;
+  border-radius: 99px;
+  letter-spacing: .05em;
+}
+.card-body { padding: 1.5rem; }
+
+/* ── GRID FORM ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+}
+.form-group { display: flex; flex-direction: column; gap: .35rem; }
+.form-group.full { grid-column: 1/-1; }
+.form-group label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.form-group input, .form-group select, .form-group textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: .6rem .9rem;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+  width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--blue-light);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+.form-group textarea { resize: vertical; min-height: 70px; }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px dashed var(--border); margin: 1.25rem 0; }
+
+/* ── RESEP TABLE ── */
+.resep-table-wrapper { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+table.resep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+.resep-table thead tr {
+  background: linear-gradient(135deg, #0f2342, #1e3a5f);
+}
+.resep-table thead th {
+  color: rgba(255,255,255,.85);
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: .75rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.resep-table thead th:first-child { border-radius: 10px 0 0 0; width: 42px; text-align: center; }
+.resep-table thead th:last-child { border-radius: 0 10px 0 0; width: 44px; text-align: center; }
+
+.resep-table tbody tr { border-bottom: 1px solid var(--cream-dark); transition: background .1s; }
+.resep-table tbody tr:last-child { border-bottom: none; }
+.resep-table tbody tr:hover { background: rgba(37,99,235,.02); }
+
+.resep-table td { padding: .55rem .75rem; vertical-align: middle; }
+.resep-table td:first-child {
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: .75rem;
+  color: var(--ink-soft);
+  background: var(--cream);
+  font-weight: 600;
+  width: 42px;
+}
+.resep-table td:last-child { text-align: center; width: 44px; }
+
+/* ── AUTOCOMPLETE INPUT ── */
+.autocomplete-wrap { position: relative; }
+.autocomplete-wrap input {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .875rem;
+  padding: .5rem .75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  background: #fff;
+}
+.autocomplete-wrap input:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+}
+.autocomplete-wrap input.has-value {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid var(--blue-light);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(15,35,66,.18);
+  z-index: 999;
+  max-height: 280px;
+  overflow-y: auto;
+  display: none;
+  animation: dropIn .12s ease;
+}
+.dropdown.open { display: block; }
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.dropdown-item {
+  padding: .55rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--cream-dark);
+  transition: background .08s;
+}
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover, .dropdown-item.active {
+  background: linear-gradient(90deg, rgba(37,99,235,.06), transparent);
+}
+.dropdown-item .drug-name {
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.dropdown-item .drug-name mark {
+  background: rgba(59,130,246,.2);
+  color: var(--blue);
+  border-radius: 3px;
+  padding: 0 1px;
+  font-weight: 700;
+}
+.dropdown-item .drug-meta {
+  font-size: .72rem;
+  color: var(--ink-soft);
+  margin-top: .15rem;
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.dropdown-item .drug-meta .tag {
+  background: var(--cream-dark);
+  border-radius: 4px;
+  padding: .05rem .35rem;
+  font-family: 'DM Mono', monospace;
+  font-size: .68rem;
+}
+.dropdown-item .drug-meta .tag.keras { background: #fde8d8; color: #c2410c; }
+.dropdown-item .drug-meta .tag.bebas { background: #d1fae5; color: #065f46; }
+.dropdown-item .drug-meta .tag.terbatas { background: #fef9c3; color: #92400e; }
+.dropdown-item .drug-meta .tag.bmhp { background: #ede9fe; color: #5b21b6; }
+.dropdown-empty {
+  padding: .75rem 1rem;
+  color: var(--ink-soft);
+  font-size: .83rem;
+  text-align: center;
+}
+
+/* auto-filled cell */
+.auto-cell {
+  font-size: .8rem;
+  color: var(--teal);
+  font-weight: 500;
+  font-family: 'DM Mono', monospace;
+  background: var(--green-bg);
+  border-radius: 6px;
+  padding: .35rem .6rem;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--green-border);
+  line-height: 1.3;
+}
+.auto-cell.empty { color: transparent; background: transparent; border-color: transparent; }
+
+/* ── SMALL INPUTS (jumlah) ── */
+input.input-sm {
+  width: 70px;
+  font-size: .85rem;
+  padding: .45rem .6rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  font-family: 'DM Mono', monospace;
+  background: #fff;
+}
+input.input-sm:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+}
+
+/* keterangan input */
+input.input-ket {
+  font-size: .8rem;
+  padding: .45rem .65rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  transition: border-color .15s;
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+}
+input.input-ket:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+}
+
+/* ── DELETE BTN ── */
+.btn-del {
+  width: 30px; height: 30px;
+  border: 1.5px solid #fca5a5;
+  background: #fff5f5;
+  color: #ef4444;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .12s;
+}
+.btn-del:hover { background: #fef2f2; border-color: #ef4444; transform: scale(1.08); }
+
+/* ── ADD ROW BTN ── */
+.btn-add-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: none;
+  border: 1.5px dashed var(--border);
+  color: var(--ink-soft);
+  font-size: .85rem;
+  font-family: 'DM Sans', sans-serif;
+  padding: .65rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  margin-top: .75rem;
+  width: 100%;
+  justify-content: center;
+}
+.btn-add-row:hover {
+  border-color: var(--blue-light);
+  color: var(--blue);
+  background: rgba(37,99,235,.03);
+}
+
+/* ── ACTION BUTTONS ── */
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .7rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  transition: all .15s;
+  display: flex; align-items: center; gap: .5rem;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(15,35,66,.25);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,35,66,.3); }
+.btn-secondary {
+  background: var(--cream);
+  color: var(--ink-mid);
+  border: 1.5px solid var(--border);
+}
+.btn-secondary:hover { background: var(--cream-dark); }
+.btn-teal {
+  background: linear-gradient(135deg, var(--teal), #0f766e);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(13,148,136,.25);
+}
+.btn-teal:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,148,136,.3); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--navy);
+  color: #fff;
+  padding: .85rem 1.5rem;
+  border-radius: 12px;
+  font-size: .875rem;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all .25s ease;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── PRINT ── */
+@media print {
+  .site-header, .btn, .btn-add-row, .btn-del, .actions { display: none !important; }
+  body { background: #fff; }
+  .container { padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; margin-bottom: 1rem; }
+  .dropdown { display: none !important; }
+}
+
+/* ── SCROLLBAR ── */
+.dropdown::-webkit-scrollbar { width: 5px; }
+.dropdown::-webkit-scrollbar-track { background: transparent; }
+.dropdown::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .site-header { padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">Resep<span>Digital</span></div>
+  <div class="header-meta">Sistem Peresepan Elektronik</div>
+</header>
+
+<div class="container">
+
+  <!-- INFO PASIEN -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">🧑‍⚕️</div>
+      <h2>Informasi Pasien & Dokter</h2>
+      <span class="badge">IDENTITAS</span>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Pasien</label>
+          <input type="text" id="nama_pasien" placeholder="Nama lengkap pasien">
+        </div>
+        <div class="form-group">
+          <label>No. RM / NIK</label>
+          <input type="text" id="no_rm" placeholder="Nomor rekam medis atau NIK">
+        </div>
+
+      </div>
+      <hr class="divider">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tanggal Resep</label>
+          <input type="date" id="tgl_resep">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM RESEP -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">💊</div>
+      <h2>Daftar Obat yang Diresepkan</h2>
+      <span class="badge" id="jumlah-obat-badge">0 OBAT</span>
+    </div>
+    <div class="card-body" style="padding: 1rem;">
+      <div class="resep-table-wrapper">
+        <table class="resep-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th style="min-width:210px">Nama Obat</th>
+              <th style="min-width:100px">Kekuatan</th>
+              <th style="min-width:110px">Bentuk</th>
+              <th style="min-width:70px">Jml</th>
+              <th style="min-width:200px">Aturan Pakai</th>
+              <th style="min-width:130px">Keterangan</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="resep-tbody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+      <button class="btn-add-row" onclick="tambahBaris()">
+        <span style="font-size:1.1rem">＋</span> Tambah Baris Obat
+      </button>
+    </div>
+  </div>
+
+  <!-- CATATAN -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">📝</div>
+      <h2>Catatan & Instruksi Khusus</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-group">
+        <label>Catatan Dokter</label>
+        <textarea id="catatan" rows="3" placeholder="Instruksi khusus, anjuran minum, pantangan makanan, dll."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="actions">
+    <button class="btn btn-secondary" onclick="resetForm()">🗑 Reset Form</button>
+    <button class="btn btn-teal" onclick="window.print()">🖨 Cetak Resep</button>
+    <button class="btn btn-primary" onclick="simpanResep()">💾 Simpan Resep</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">✅ Resep berhasil disimpan!</div>
+
+<script>
+// ── MASTER DATA OBAT ──
+const OBAT = [
+  // ANALGETIK
+  {nama:"Paracetamol 500mg",generik:"Parasetamol",golongan:"Analgetik-Antipiretik",kategori:"Bebas",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Nyeri ringan-sedang, demam",dosis:"3-4 x 500 mg/hari"},
+  {nama:"Paracetamol 125mg Sirup",generik:"Parasetamol",golongan:"Analgetik-Antipiretik",kategori:"Bebas",bentuk:"Sirup",kekuatan:"125 mg/5ml",indikasi:"Demam & nyeri anak",dosis:"3-4 x 5-10 ml/hari"},
+  {nama:"Ibuprofen 400mg",generik:"Ibuprofen",golongan:"NSAID",kategori:"Bebas Terbatas",bentuk:"Tablet",kekuatan:"400 mg",indikasi:"Nyeri, inflamasi, demam",dosis:"3 x 400 mg/hari (sesudah makan)"},
+  {nama:"Ibuprofen 200mg",generik:"Ibuprofen",golongan:"NSAID",kategori:"Bebas Terbatas",bentuk:"Tablet",kekuatan:"200 mg",indikasi:"Nyeri ringan, demam",dosis:"3-4 x 200 mg/hari"},
+  {nama:"Asam Mefenamat 500mg",generik:"Asam Mefenamat",golongan:"NSAID",kategori:"Keras",bentuk:"Kapsul",kekuatan:"500 mg",indikasi:"Nyeri sedang-berat",dosis:"3 x 500 mg/hari (sesudah makan)"},
+  {nama:"Tramadol 50mg",generik:"Tramadol HCl",golongan:"Opioid Lemah",kategori:"Keras",bentuk:"Kapsul",kekuatan:"50 mg",indikasi:"Nyeri sedang-berat",dosis:"3-4 x 50-100 mg/hari"},
+  {nama:"Ketorolac 10mg",generik:"Ketorolac",golongan:"NSAID",kategori:"Keras",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Nyeri akut pasca operasi",dosis:"4-6 x 10 mg/hari (max 5 hari)"},
+  {nama:"Metamizole 500mg",generik:"Metamizol Na",golongan:"Analgetik",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Nyeri akut, kolik",dosis:"3-4 x 500 mg/hari"},
+  {nama:"Meloxicam 7.5mg",generik:"Meloksikam",golongan:"NSAID",kategori:"Keras",bentuk:"Tablet",kekuatan:"7.5 mg",indikasi:"Osteoartritis, nyeri sendi",dosis:"1-2 x 7.5 mg/hari"},
+  {nama:"Piroxicam 20mg",generik:"Piroksikam",golongan:"NSAID",kategori:"Keras",bentuk:"Kapsul",kekuatan:"20 mg",indikasi:"Artritis reumatoid, gout",dosis:"1 x 20 mg/hari"},
+  // ANTIBIOTIK
+  {nama:"Amoxicillin 500mg",generik:"Amoxicillin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Kapsul",kekuatan:"500 mg",indikasi:"Infeksi saluran napas, THT",dosis:"3 x 500 mg/hari (7-10 hari)"},
+  {nama:"Amoxicillin 250mg Sirup",generik:"Amoxicillin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Sirup",kekuatan:"125 mg/5ml",indikasi:"Infeksi bakteri anak",dosis:"3 x 5-10 ml/hari"},
+  {nama:"Amoxicillin-Clavulanat 625mg",generik:"Amoxicillin+Klavulanat",golongan:"Antibiotik",kategori:"Keras",bentuk:"Tablet",kekuatan:"625 mg",indikasi:"Infeksi bakteri resisten",dosis:"2-3 x 625 mg/hari"},
+  {nama:"Ciprofloxacin 500mg",generik:"Siprofloksasin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Infeksi sal. kemih, GI",dosis:"2 x 500 mg/hari (7-14 hari)"},
+  {nama:"Ciprofloxacin 250mg",generik:"Siprofloksasin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Tablet",kekuatan:"250 mg",indikasi:"Infeksi ringan-sedang",dosis:"2 x 250 mg/hari"},
+  {nama:"Azithromycin 500mg",generik:"Azitromisin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Infeksi sal. napas, ISK",dosis:"1 x 500 mg/hari (3 hari)"},
+  {nama:"Tetracycline 500mg",generik:"Tetrasiklin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Kapsul",kekuatan:"500 mg",indikasi:"Jerawat berat, Chlamydia",dosis:"4 x 500 mg/hari"},
+  {nama:"Doxycycline 100mg",generik:"Doksisiklin",golongan:"Antibiotik",kategori:"Keras",bentuk:"Kapsul",kekuatan:"100 mg",indikasi:"Infeksi atipik, malaria profilaksis",dosis:"1-2 x 100 mg/hari"},
+  {nama:"Cefixime 100mg",generik:"Sefiksim",golongan:"Sefalosporin Gol. III",kategori:"Keras",bentuk:"Kapsul",kekuatan:"100 mg",indikasi:"Infeksi berat sal. kemih, napas",dosis:"2 x 100-200 mg/hari"},
+  {nama:"Cefixime 200mg",generik:"Sefiksim",golongan:"Sefalosporin Gol. III",kategori:"Keras",bentuk:"Kapsul",kekuatan:"200 mg",indikasi:"Gonore, ISK komplikata",dosis:"1-2 x 200 mg/hari"},
+  {nama:"Cefadroxil 500mg",generik:"Sefadroksil",golongan:"Sefalosporin Gol. I",kategori:"Keras",bentuk:"Kapsul",kekuatan:"500 mg",indikasi:"Infeksi kulit, sal. napas",dosis:"2 x 500 mg/hari"},
+  {nama:"Cotrimoxazole 480mg",generik:"Sulfametoksazol+Trimetoprim",golongan:"Sulfonamida",kategori:"Keras",bentuk:"Tablet",kekuatan:"480 mg",indikasi:"ISK, infeksi sal. napas",dosis:"2 x 480-960 mg/hari"},
+  {nama:"Metronidazole 500mg",generik:"Metronidazol",golongan:"Antibiotik Anaerob",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Infeksi anaerob, amebiasis",dosis:"3 x 500 mg/hari (7-10 hari)"},
+  {nama:"Erythromycin 500mg",generik:"Eritromisin",golongan:"Makrolid",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Infeksi sal. napas, kulit",dosis:"4 x 500 mg/hari (sebelum makan)"},
+  {nama:"Levofloxacin 500mg",generik:"Levofloksasin",golongan:"Fluorokuinolon",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"CAP, ISK komplikata",dosis:"1 x 500 mg/hari"},
+  // ANTIHIPERTENSI
+  {nama:"Amlodipine 5mg",generik:"Amlodipine",golongan:"CCB",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"Hipertensi, angina stabil",dosis:"1 x 5-10 mg/hari"},
+  {nama:"Amlodipine 10mg",generik:"Amlodipine",golongan:"CCB",kategori:"Keras",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Hipertensi tidak terkontrol",dosis:"1 x 10 mg/hari"},
+  {nama:"Captopril 12.5mg",generik:"Kaptopril",golongan:"ACE Inhibitor",kategori:"Keras",bentuk:"Tablet",kekuatan:"12.5 mg",indikasi:"Hipertensi, gagal jantung",dosis:"2-3 x 12.5-25 mg/hari"},
+  {nama:"Captopril 25mg",generik:"Kaptopril",golongan:"ACE Inhibitor",kategori:"Keras",bentuk:"Tablet",kekuatan:"25 mg",indikasi:"Hipertensi, nefropati diabetik",dosis:"2-3 x 25 mg/hari"},
+  {nama:"Lisinopril 5mg",generik:"Lisinopril",golongan:"ACE Inhibitor",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"Hipertensi, gagal jantung",dosis:"1 x 5-40 mg/hari"},
+  {nama:"Candesartan 8mg",generik:"Kandesartan",golongan:"ARB",kategori:"Keras",bentuk:"Tablet",kekuatan:"8 mg",indikasi:"Hipertensi, gagal jantung",dosis:"1 x 8-32 mg/hari"},
+  {nama:"Valsartan 80mg",generik:"Valsartan",golongan:"ARB",kategori:"Keras",bentuk:"Tablet",kekuatan:"80 mg",indikasi:"Hipertensi, post-MI",dosis:"1 x 80-320 mg/hari"},
+  {nama:"Bisoprolol 5mg",generik:"Bisoprolol",golongan:"Beta Bloker",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"Hipertensi, gagal jantung, aritmia",dosis:"1 x 5-10 mg/hari"},
+  {nama:"Propranolol 40mg",generik:"Propranolol",golongan:"Beta Bloker",kategori:"Keras",bentuk:"Tablet",kekuatan:"40 mg",indikasi:"Hipertensi, angina, aritmia",dosis:"2-3 x 40-80 mg/hari"},
+  {nama:"Furosemide 40mg",generik:"Furosemid",golongan:"Diuretik Loop",kategori:"Keras",bentuk:"Tablet",kekuatan:"40 mg",indikasi:"Edema, hipertensi, gagal jantung",dosis:"1-2 x 40 mg/hari (pagi)"},
+  {nama:"Hydrochlorothiazide 25mg",generik:"Hidroklorotiazid",golongan:"Diuretik Tiazid",kategori:"Keras",bentuk:"Tablet",kekuatan:"25 mg",indikasi:"Hipertensi, edema ringan",dosis:"1 x 12.5-50 mg/hari"},
+  {nama:"Spironolactone 25mg",generik:"Spironolakton",golongan:"Diuretik Hemat K",kategori:"Keras",bentuk:"Tablet",kekuatan:"25 mg",indikasi:"Hipertensi resisten, gagal jantung",dosis:"1-2 x 25 mg/hari"},
+  {nama:"Nifedipine 10mg",generik:"Nifedipin",golongan:"CCB",kategori:"Keras",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Hipertensi urgensi, angina",dosis:"3 x 10 mg/hari"},
+  // ANTIDIABETES
+  {nama:"Metformin 500mg",generik:"Metformin HCl",golongan:"Biguanid",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"DM Tipe 2",dosis:"2-3 x 500 mg/hari (bersama makan)"},
+  {nama:"Metformin 850mg",generik:"Metformin HCl",golongan:"Biguanid",kategori:"Keras",bentuk:"Tablet",kekuatan:"850 mg",indikasi:"DM Tipe 2",dosis:"2-3 x 850 mg/hari"},
+  {nama:"Glibenclamide 5mg",generik:"Glibenklamid",golongan:"Sulfonilurea",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"DM Tipe 2",dosis:"1-3 x 2.5-5 mg/hari (sebelum makan)"},
+  {nama:"Glimepiride 2mg",generik:"Glimepirid",golongan:"Sulfonilurea",kategori:"Keras",bentuk:"Tablet",kekuatan:"2 mg",indikasi:"DM Tipe 2",dosis:"1 x 1-4 mg/hari (sebelum makan)"},
+  {nama:"Glipizide 5mg",generik:"Glipizid",golongan:"Sulfonilurea",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"DM Tipe 2",dosis:"1-2 x 2.5-10 mg/hari"},
+  {nama:"Acarbose 50mg",generik:"Akarbosa",golongan:"Inhibitor Alfa Glukosidase",kategori:"Keras",bentuk:"Tablet",kekuatan:"50 mg",indikasi:"DM Tipe 2 prandial",dosis:"3 x 50-100 mg/hari (bersama suapan pertama)"},
+  {nama:"Sitagliptin 100mg",generik:"Sitagliptin",golongan:"DPP-4 Inhibitor",kategori:"Keras",bentuk:"Tablet",kekuatan:"100 mg",indikasi:"DM Tipe 2",dosis:"1 x 100 mg/hari"},
+  {nama:"Insulin Glargine",generik:"Insulin Glargin",golongan:"Insulin Basal",kategori:"Keras",bentuk:"Injeksi",kekuatan:"100 IU/ml",indikasi:"DM Tipe 1 & 2",dosis:"1 x 10-40 IU SC (malam)"},
+  {nama:"Insulin Aspart",generik:"Insulin Aspart",golongan:"Insulin Prandial",kategori:"Keras",bentuk:"Injeksi",kekuatan:"100 IU/ml",indikasi:"DM Tipe 1 & 2",dosis:"3 x 4-10 IU SC (sebelum makan)"},
+  // GI
+  {nama:"Omeprazole 20mg",generik:"Omeprazol",golongan:"PPI",kategori:"Keras",bentuk:"Kapsul",kekuatan:"20 mg",indikasi:"GERD, ulkus peptikum",dosis:"1-2 x 20 mg/hari (sebelum makan)"},
+  {nama:"Lansoprazole 30mg",generik:"Lansoprazol",golongan:"PPI",kategori:"Keras",bentuk:"Kapsul",kekuatan:"30 mg",indikasi:"GERD, ulkus duodenum",dosis:"1 x 30 mg/hari (sebelum makan)"},
+  {nama:"Esomeprazole 20mg",generik:"Esomeprazol",golongan:"PPI",kategori:"Keras",bentuk:"Tablet",kekuatan:"20 mg",indikasi:"GERD berat, H. pylori",dosis:"1-2 x 20-40 mg/hari"},
+  {nama:"Ranitidine 150mg",generik:"Ranitidin",golongan:"H2 Bloker",kategori:"Keras",bentuk:"Tablet",kekuatan:"150 mg",indikasi:"Tukak lambung, GERD",dosis:"2 x 150 mg/hari"},
+  {nama:"Antasida DOEN",generik:"Mg(OH)₂+Al(OH)₃",golongan:"Antasida",kategori:"Bebas",bentuk:"Tablet Kunyah",kekuatan:"Per tablet",indikasi:"Hiperasiditas, nyeri ulu hati",dosis:"3-4 x 1-2 tablet/hari (sebelum makan)"},
+  {nama:"Domperidone 10mg",generik:"Domperidon",golongan:"Antiemetik",kategori:"Keras",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Mual, muntah, gastroparesis",dosis:"3 x 10 mg/hari (30 menit sebelum makan)"},
+  {nama:"Ondansetron 4mg",generik:"Ondansetron",golongan:"Antiemetik",kategori:"Keras",bentuk:"Tablet",kekuatan:"4 mg",indikasi:"Mual muntah berat",dosis:"2-3 x 4-8 mg/hari"},
+  {nama:"Metoclopramide 10mg",generik:"Metoklopramid",golongan:"Antiemetik",kategori:"Keras",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Mual, muntah, refluks",dosis:"3 x 10 mg/hari (30 menit sebelum makan)"},
+  {nama:"Loperamide 2mg",generik:"Loperamid",golongan:"Antidiare",kategori:"Bebas Terbatas",bentuk:"Kapsul",kekuatan:"2 mg",indikasi:"Diare akut non-spesifik",dosis:"Awal 4 mg, lanjut 2 mg tiap BAB cair"},
+  {nama:"Bisacodyl 5mg",generik:"Bisakodil",golongan:"Laksatif",kategori:"Bebas Terbatas",bentuk:"Tablet Salut",kekuatan:"5 mg",indikasi:"Konstipasi",dosis:"1-3 tablet/hari (malam, sebelum tidur)"},
+  {nama:"Sucralfate Sirup",generik:"Sukralfat",golongan:"Pelindung Mukosa",kategori:"Keras",bentuk:"Suspensi",kekuatan:"1 g/5ml",indikasi:"Ulkus lambung & duodenum",dosis:"4 x 5 ml/hari (sebelum makan & malam)"},
+  // RESPIRASI
+  {nama:"Salbutamol 4mg",generik:"Salbutamol",golongan:"Bronkodilator",kategori:"Keras",bentuk:"Tablet",kekuatan:"4 mg",indikasi:"Asma, bronkospasme",dosis:"3-4 x 4 mg/hari"},
+  {nama:"Salbutamol Inhaler",generik:"Salbutamol",golongan:"Bronkodilator",kategori:"Keras",bentuk:"MDI",kekuatan:"100 mcg/puff",indikasi:"Asma, PPOK akut",dosis:"2 puff/kali, max 8 puff/hari"},
+  {nama:"Theophylline 200mg",generik:"Teofilin",golongan:"Bronkodilator Xantin",kategori:"Keras",bentuk:"Tablet Lepas Lambat",kekuatan:"200 mg",indikasi:"Asma, PPOK kronik",dosis:"2 x 200-400 mg/hari"},
+  {nama:"Cetirizine 10mg",generik:"Setirizin HCl",golongan:"Antihistamin",kategori:"Keras",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Rhinitis alergi, urtikaria",dosis:"1 x 10 mg/hari"},
+  {nama:"Loratadine 10mg",generik:"Loratadin",golongan:"Antihistamin",kategori:"Bebas",bentuk:"Tablet",kekuatan:"10 mg",indikasi:"Rhinitis alergi, urtikaria",dosis:"1 x 10 mg/hari"},
+  {nama:"Fexofenadine 120mg",generik:"Feksofenadin",golongan:"Antihistamin",kategori:"Keras",bentuk:"Tablet",kekuatan:"120 mg",indikasi:"Rhinitis alergi, urtikaria kronik",dosis:"1-2 x 120 mg/hari"},
+  {nama:"Bromhexine 8mg",generik:"Bromheksin",golongan:"Mukolitik",kategori:"Bebas Terbatas",bentuk:"Tablet",kekuatan:"8 mg",indikasi:"Batuk berdahak",dosis:"3 x 8 mg/hari"},
+  {nama:"Ambroxol 30mg",generik:"Ambroksol",golongan:"Mukolitik",kategori:"Bebas Terbatas",bentuk:"Tablet",kekuatan:"30 mg",indikasi:"Batuk produktif, bronkitis",dosis:"3 x 30 mg/hari"},
+  {nama:"Dextromethorphan 15mg",generik:"Dekstrometorfan",golongan:"Antitusif",kategori:"Bebas Terbatas",bentuk:"Tablet",kekuatan:"15 mg",indikasi:"Batuk kering tidak produktif",dosis:"3-4 x 15-30 mg/hari"},
+  {nama:"Guaifenesin 100mg",generik:"Guaifenesin",golongan:"Ekspektoran",kategori:"Bebas",bentuk:"Tablet",kekuatan:"100 mg",indikasi:"Batuk berdahak",dosis:"4 x 100-200 mg/hari"},
+  {nama:"Betahistine 6mg",generik:"Betahistin Mesilas",golongan:"Antivertigo",kategori:"Keras",bentuk:"Tablet",kekuatan:"6 mg",indikasi:"Vertigo, tinnitus, penyakit Meniere",dosis:"3 x 6-12 mg/hari"},
+  // KARDIOVASKULAR
+  {nama:"Simvastatin 20mg",generik:"Simvastatin",golongan:"Statin",kategori:"Keras",bentuk:"Tablet",kekuatan:"20 mg",indikasi:"Hiperkolesterolemia, pencegahan CVD",dosis:"1 x 20-40 mg/malam"},
+  {nama:"Atorvastatin 20mg",generik:"Atorvastatin",golongan:"Statin",kategori:"Keras",bentuk:"Tablet",kekuatan:"20 mg",indikasi:"Hiperkolesterolemia, pencegahan CVD",dosis:"1 x 10-80 mg/hari"},
+  {nama:"Clopidogrel 75mg",generik:"Klopidogrel",golongan:"Antiplatelet",kategori:"Keras",bentuk:"Tablet",kekuatan:"75 mg",indikasi:"Pencegahan trombosis, ACS",dosis:"1 x 75 mg/hari"},
+  {nama:"Aspirin 100mg",generik:"Asam Asetilsalisilat",golongan:"Antiplatelet",kategori:"Bebas Terbatas",bentuk:"Tablet Salut",kekuatan:"100 mg",indikasi:"Pencegahan sekunder CVD",dosis:"1 x 100 mg/hari (setelah makan)"},
+  {nama:"Digoxin 0.25mg",generik:"Digoksin",golongan:"Glikosida Jantung",kategori:"Keras",bentuk:"Tablet",kekuatan:"0.25 mg",indikasi:"Gagal jantung, fibrilasi atrium",dosis:"1 x 0.125-0.25 mg/hari"},
+  {nama:"Warfarin 2mg",generik:"Warfarin",golongan:"Antikoagulan",kategori:"Keras",bentuk:"Tablet",kekuatan:"2 mg",indikasi:"Pencegahan tromboemboli, AF",dosis:"Sesuai nilai INR"},
+  {nama:"Isosorbide Dinitrat 5mg",generik:"Isosorbid Dinitrat",golongan:"Nitrat",kategori:"Keras",bentuk:"Tablet Sublingual",kekuatan:"5 mg",indikasi:"Angina pektoris akut",dosis:"Sublingual 5 mg saat nyeri"},
+  // SARAF
+  {nama:"Diazepam 5mg",generik:"Diazepam",golongan:"Benzodiazepin",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"Anxietas, kejang, spasme otot",dosis:"2-3 x 5-10 mg/hari (jangka pendek)"},
+  {nama:"Alprazolam 0.5mg",generik:"Alprazolam",golongan:"Benzodiazepin",kategori:"Keras",bentuk:"Tablet",kekuatan:"0.5 mg",indikasi:"Gangguan anxietas, panik",dosis:"3 x 0.25-0.5 mg/hari"},
+  {nama:"Amitriptyline 25mg",generik:"Amitriptilin",golongan:"Antidepresan TCA",kategori:"Keras",bentuk:"Tablet",kekuatan:"25 mg",indikasi:"Depresi, nyeri neuropatik",dosis:"1-3 x 25-75 mg/hari"},
+  {nama:"Fluoxetine 20mg",generik:"Fluoksetin",golongan:"SSRI",kategori:"Keras",bentuk:"Kapsul",kekuatan:"20 mg",indikasi:"Depresi, OCD, bulimia",dosis:"1 x 20-60 mg/hari (pagi)"},
+  {nama:"Carbamazepine 200mg",generik:"Karbamazepin",golongan:"Antikonvulsan",kategori:"Keras",bentuk:"Tablet",kekuatan:"200 mg",indikasi:"Epilepsi, neuralgia trigeminal",dosis:"2-4 x 200 mg/hari"},
+  {nama:"Phenytoin 100mg",generik:"Fenitoin",golongan:"Antikonvulsan",kategori:"Keras",bentuk:"Kapsul",kekuatan:"100 mg",indikasi:"Epilepsi",dosis:"2-3 x 100 mg/hari"},
+  {nama:"Valproic Acid 500mg",generik:"Asam Valproat",golongan:"Antikonvulsan",kategori:"Keras",bentuk:"Tablet Salut",kekuatan:"500 mg",indikasi:"Epilepsi, gangguan bipolar",dosis:"2-3 x 500 mg/hari"},
+  {nama:"Haloperidol 5mg",generik:"Haloperidol",golongan:"Antipsikotik",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"Skizofrenia, agitasi akut",dosis:"2-3 x 2-10 mg/hari"},
+  {nama:"Risperidone 2mg",generik:"Risperidon",golongan:"Antipsikotik Atipikal",kategori:"Keras",bentuk:"Tablet",kekuatan:"2 mg",indikasi:"Skizofrenia, bipolar",dosis:"2 x 1-8 mg/hari"},
+  {nama:"Gabapentin 300mg",generik:"Gabapentin",golongan:"Antikonvulsan/Neuropatik",kategori:"Keras",bentuk:"Kapsul",kekuatan:"300 mg",indikasi:"Nyeri neuropatik, epilepsi",dosis:"3 x 300-1200 mg/hari"},
+  // KORTIKOSTEROID
+  {nama:"Dexamethasone 0.5mg",generik:"Deksametason",golongan:"Kortikosteroid",kategori:"Keras",bentuk:"Tablet",kekuatan:"0.5 mg",indikasi:"Inflamasi, alergi berat, shock",dosis:"0.5-9 mg/hari"},
+  {nama:"Methylprednisolone 4mg",generik:"Metilprednisolon",golongan:"Kortikosteroid",kategori:"Keras",bentuk:"Tablet",kekuatan:"4 mg",indikasi:"Inflamasi, autoimun, alergi",dosis:"4-48 mg/hari"},
+  {nama:"Prednisone 5mg",generik:"Prednison",golongan:"Kortikosteroid",kategori:"Keras",bentuk:"Tablet",kekuatan:"5 mg",indikasi:"Penyakit autoimun, asma berat",dosis:"5-60 mg/hari (dosis tunggal pagi)"},
+  {nama:"Allopurinol 100mg",generik:"Alopurinol",golongan:"Antigout",kategori:"Keras",bentuk:"Tablet",kekuatan:"100 mg",indikasi:"Hiperurisemia, gout kronik",dosis:"1-3 x 100 mg/hari (sesudah makan)"},
+  {nama:"Allopurinol 300mg",generik:"Alopurinol",golongan:"Antigout",kategori:"Keras",bentuk:"Tablet",kekuatan:"300 mg",indikasi:"Hiperurisemia berat",dosis:"1 x 300 mg/hari"},
+  {nama:"Colchicine 0.5mg",generik:"Kolkisin",golongan:"Antigout",kategori:"Keras",bentuk:"Tablet",kekuatan:"0.5 mg",indikasi:"Gout akut, profilaksis gout",dosis:"1-3 x 0.5-1 mg/hari"},
+  // SUPLEMEN
+  {nama:"Vitamin B Complex",generik:"Vit B1+B6+B12",golongan:"Vitamin",kategori:"Bebas",bentuk:"Tablet",kekuatan:"Per tablet",indikasi:"Defisiensi vitamin B, neuropati",dosis:"1-3 x 1 tablet/hari"},
+  {nama:"Vitamin C 500mg",generik:"Asam Askorbat",golongan:"Vitamin",kategori:"Bebas",bentuk:"Tablet Effervescent",kekuatan:"500 mg",indikasi:"Defisiensi vit C, daya tahan tubuh",dosis:"1 x 500 mg/hari"},
+  {nama:"Zinc 20mg",generik:"Zink Sulfat",golongan:"Mineral",kategori:"Bebas",bentuk:"Tablet",kekuatan:"20 mg",indikasi:"Defisiensi zinc, diare anak",dosis:"1 x 20 mg/hari"},
+  {nama:"Calcium Carbonate 500mg",generik:"Kalsium Karbonat",golongan:"Suplemen Mineral",kategori:"Bebas",bentuk:"Tablet Kunyah",kekuatan:"500 mg",indikasi:"Hipokalsemia, osteoporosis",dosis:"2-4 x 500 mg/hari"},
+
+  // ── ANTIBIOTIK INJEKSI & TAMBAHAN ──
+  // Penisilin & Beta-Laktam Injeksi
+  {nama:"Ampicillin Injeksi 1g",generik:"Ampisilin Na",golongan:"Antibiotik – Penisilin",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1 g/vial",indikasi:"Infeksi berat: meningitis, sepsis, pneumonia, ISK komplikata",dosis:"4-6 x 1-2 g/hari IV (setiap 4-6 jam)"},
+  {nama:"Ampicillin-Sulbactam Injeksi 1.5g",generik:"Ampisilin+Sulbaktam",golongan:"Antibiotik – Beta-Laktam+Inhibitor",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1.5 g/vial",indikasi:"Infeksi kulit, IAI, pneumonia, ISK dengan bakteri penghasil beta-laktamase",dosis:"3-4 x 1.5-3 g/hari IV"},
+  {nama:"Ampicillin-Sulbactam Injeksi 3g",generik:"Ampisilin+Sulbaktam",golongan:"Antibiotik – Beta-Laktam+Inhibitor",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"3 g/vial",indikasi:"Infeksi berat polimikroba",dosis:"3-4 x 3 g/hari IV"},
+  {nama:"Piperacillin-Tazobactam 4.5g",generik:"Piperasilin+Tazobaktam",golongan:"Antibiotik – Beta-Laktam+Inhibitor",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"4.5 g/vial",indikasi:"Infeksi berat: nosokomial pneumonia, IAI, febrile neutropenia, sepsis",dosis:"3-4 x 4.5 g/hari IV (infus 30 menit)"},
+
+  // Sefalosporin Injeksi
+  {nama:"Cefazolin Injeksi 1g",generik:"Sefazolin Na",golongan:"Antibiotik – Sefalosporin Gol. I",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1 g/vial",indikasi:"Profilaksis bedah, infeksi kulit, jaringan lunak, ISK",dosis:"Profilaksis: 1-2 g IV 30-60 mnt pra-op; Terapi: 3 x 1-2 g/hari"},
+  {nama:"Cefuroxime Injeksi 750mg",generik:"Sefuroksim Na",golongan:"Antibiotik – Sefalosporin Gol. II",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"750 mg/vial",indikasi:"Pneumonia, meningitis, infeksi tulang & sendi",dosis:"3 x 750 mg – 1.5 g/hari IV/IM"},
+  {nama:"Cefuroxime Injeksi 1.5g",generik:"Sefuroksim Na",golongan:"Antibiotik – Sefalosporin Gol. II",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"1.5 g/vial",indikasi:"Infeksi berat: meningitis, pneumonia berat",dosis:"3 x 1.5 g/hari IV"},
+  {nama:"Ceftriaxone Injeksi 1g",generik:"Seftriakson Na",golongan:"Antibiotik – Sefalosporin Gol. III",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1 g/vial",indikasi:"Pneumonia, meningitis, gonore, sepsis, infeksi intra-abdomen",dosis:"1-2 x 1-2 g/hari IV/IM"},
+  {nama:"Ceftriaxone Injeksi 2g",generik:"Seftriakson Na",golongan:"Antibiotik – Sefalosporin Gol. III",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"2 g/vial",indikasi:"Meningitis bakterial, endokarditis, infeksi berat",dosis:"1 x 2-4 g/hari IV"},
+  {nama:"Cefotaxime Injeksi 1g",generik:"Sefotaksim Na",golongan:"Antibiotik – Sefalosporin Gol. III",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1 g/vial",indikasi:"Sepsis neonatal, meningitis, pneumonia, gonore diseminata",dosis:"3-4 x 1-2 g/hari IV"},
+  {nama:"Cefoperazone-Sulbactam Injeksi 1.5g",generik:"Sefoperazon+Sulbaktam",golongan:"Antibiotik – Sefalosporin+Inhibitor",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"1.5 g/vial",indikasi:"Infeksi berat: IAI, pneumonia nosokomial, sepsis ESBL",dosis:"2-4 x 1.5-3 g/hari IV"},
+  {nama:"Cefepime Injeksi 1g",generik:"Sefepim HCl",golongan:"Antibiotik – Sefalosporin Gol. IV",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"1 g/vial",indikasi:"Pneumonia berat, neutropenia demam, infeksi Pseudomonas",dosis:"2-3 x 1-2 g/hari IV"},
+  {nama:"Ceftazidime Injeksi 1g",generik:"Seftazidim",golongan:"Antibiotik – Sefalosporin Gol. III (anti-Pseudomonas)",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1 g/vial",indikasi:"Infeksi Pseudomonas: pneumonia, meningitis, sepsis",dosis:"3 x 1-2 g/hari IV"},
+  {nama:"Ceftazidime-Avibactam Injeksi 2.5g",generik:"Seftazidim+Avibaktam",golongan:"Antibiotik – Sefalosporin+Inhibitor",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"2.5 g/vial",indikasi:"Infeksi KPC/ESBL/AmpC; last-resort untuk MDR gram negatif",dosis:"3 x 2.5 g/hari IV (infus 2 jam)"},
+
+  // Karbapenem
+  {nama:"Meropenem Injeksi 500mg",generik:"Meropenem",golongan:"Antibiotik – Karbapenem",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/vial",indikasi:"Infeksi berat: IAI, pneumonia nosokomial, meningitis, febrile neutropenia",dosis:"3 x 500 mg – 1 g/hari IV (infus 30 mnt)"},
+  {nama:"Meropenem Injeksi 1g",generik:"Meropenem",golongan:"Antibiotik – Karbapenem",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"1 g/vial",indikasi:"Sepsis berat, meningitis, MDR gram negatif",dosis:"3 x 1-2 g/hari IV (infus 3 jam – extended infusion)"},
+  {nama:"Imipenem-Cilastatin Injeksi 500mg",generik:"Imipenem+Silastatin",golongan:"Antibiotik – Karbapenem",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/vial",indikasi:"Infeksi polimikroba berat, sepsis, IAI, pneumonia nosokomial",dosis:"4 x 500 mg/hari IV atau 3 x 1 g/hari"},
+  {nama:"Ertapenem Injeksi 1g",generik:"Ertapenem Na",golongan:"Antibiotik – Karbapenem",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"1 g/vial",indikasi:"IAI, ISK komplikata, infeksi kulit, ESBL (non-Pseudomonas)",dosis:"1 x 1 g/hari IV/IM"},
+
+  // Glikopeptida & Anti-MRSA
+  {nama:"Vancomycin Injeksi 500mg",generik:"Vankomisin HCl",golongan:"Antibiotik – Glikopeptida",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/vial",indikasi:"Infeksi MRSA, endokarditis, meningitis gram positif, C. difficile (oral)",dosis:"4 x 500 mg IV atau 2 x 15-20 mg/kgBB/hari IV (monitor kadar)"},
+  {nama:"Vancomycin Injeksi 1g",generik:"Vankomisin HCl",golongan:"Antibiotik – Glikopeptida",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"1 g/vial",indikasi:"MRSA berat, sepsis gram positif, endokarditis",dosis:"2 x 1 g/hari IV (AUC-guided dosing)"},
+  {nama:"Teicoplanin Injeksi 200mg",generik:"Teikoplanin",golongan:"Antibiotik – Glikopeptida",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"200 mg/vial",indikasi:"Infeksi gram positif berat, MRSA, endokarditis",dosis:"Loading: 3 x 400 mg/12 jam; Maintenance: 1 x 400 mg/hari"},
+  {nama:"Linezolid Tablet 600mg",generik:"Linezolid",golongan:"Antibiotik – Oksazolidinon",kategori:"Keras",bentuk:"Tablet",kekuatan:"600 mg",indikasi:"MRSA, VRE, pneumonia nosokomial gram positif",dosis:"2 x 600 mg/hari (max 28 hari)"},
+  {nama:"Linezolid Infus 600mg/300ml",generik:"Linezolid",golongan:"Antibiotik – Oksazolidinon",kategori:"Keras",bentuk:"Infus IV",kekuatan:"600 mg/300 ml",indikasi:"MRSA, VRE, pneumonia nosokomial – lini kedua/ketiga",dosis:"2 x 600 mg/hari IV (infus 30-120 mnt)"},
+  {nama:"Daptomycin Injeksi 500mg",generik:"Daptomisin",golongan:"Antibiotik – Lipopeptida",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/vial",indikasi:"Infeksi kulit MRSA, bakteremia gram positif, endokarditis",dosis:"1 x 4-6 mg/kgBB/hari IV"},
+
+  // Aminoglikosida
+  {nama:"Gentamicin Injeksi 80mg",generik:"Gentamisin Sulfat",golongan:"Antibiotik – Aminoglikosida",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"80 mg/2ml",indikasi:"Sepsis gram negatif, ISK berat, sinergisme endokarditis",dosis:"1 x 5-7 mg/kgBB/hari IV/IM (atau 3 x 1.5-2.5 mg/kgBB)"},
+  {nama:"Amikacin Injeksi 500mg",generik:"Amikasin Sulfat",golongan:"Antibiotik – Aminoglikosida",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"500 mg/2ml",indikasi:"Infeksi MDR gram negatif, TB (kombinasi), sepsis nosokomial",dosis:"1 x 15-20 mg/kgBB/hari IV/IM"},
+  {nama:"Tobramycin Injeksi 80mg",generik:"Tobramisin Sulfat",golongan:"Antibiotik – Aminoglikosida",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"80 mg/2ml",indikasi:"Infeksi Pseudomonas berat (termasuk CF), sepsis gram negatif",dosis:"1 x 5-7 mg/kgBB/hari IV"},
+  {nama:"Streptomycin Injeksi 1g",generik:"Streptomisin Sulfat",golongan:"Antibiotik – Aminoglikosida",kategori:"Keras",bentuk:"Injeksi IM",kekuatan:"1 g/vial",indikasi:"TB (regimen HRSE), brucellosis, tularemia",dosis:"1 x 15 mg/kgBB/hari IM (max 1 g/hari)"},
+
+  // Fluorokuinolon
+  {nama:"Ciprofloxacin Infus 200mg/100ml",generik:"Siprofloksasin",golongan:"Antibiotik – Fluorokuinolon",kategori:"Keras",bentuk:"Infus IV",kekuatan:"200 mg/100 ml",indikasi:"Infeksi berat: nosokomial pneumonia, sepsis gram negatif, ISK komplikata",dosis:"2-3 x 200-400 mg/hari IV (infus 60 menit)"},
+  {nama:"Levofloxacin Infus 500mg/100ml",generik:"Levofloksasin",golongan:"Antibiotik – Fluorokuinolon",kategori:"Keras",bentuk:"Infus IV",kekuatan:"500 mg/100 ml",indikasi:"CAP berat, ISK komplikata, sinusitis berat",dosis:"1-2 x 500 mg/hari IV (infus 60 menit)"},
+  {nama:"Moxifloxacin Tablet 400mg",generik:"Moksifloksasin HCl",golongan:"Antibiotik – Fluorokuinolon",kategori:"Keras",bentuk:"Tablet",kekuatan:"400 mg",indikasi:"CAP, ABECB, sinusitis, infeksi kulit, TB (lini kedua)",dosis:"1 x 400 mg/hari"},
+  {nama:"Moxifloxacin Infus 400mg/250ml",generik:"Moksifloksasin HCl",golongan:"Antibiotik – Fluorokuinolon",kategori:"Keras",bentuk:"Infus IV",kekuatan:"400 mg/250 ml",indikasi:"CAP berat, infeksi intra-abdomen komplikata",dosis:"1 x 400 mg/hari IV (infus 60 menit)"},
+
+  // Makrolid & Lainnya
+  {nama:"Azithromycin Infus 500mg",generik:"Azitromisin",golongan:"Antibiotik – Makrolid",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/vial",indikasi:"CAP berat (kombinasi), infeksi PID",dosis:"1 x 500 mg/hari IV (infus 60 menit), 2-5 hari"},
+  {nama:"Clindamycin Kapsul 300mg",generik:"Klindamisin HCl",golongan:"Antibiotik – Linkosida",kategori:"Keras",bentuk:"Kapsul",kekuatan:"300 mg",indikasi:"Infeksi anaerob, infeksi kulit & jaringan lunak, MRSA (SSTI)",dosis:"3-4 x 150-450 mg/hari"},
+  {nama:"Clindamycin Injeksi 600mg",generik:"Klindamisin Fosfat",golongan:"Antibiotik – Linkosida",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"600 mg/4ml",indikasi:"IAI (kombinasi), infeksi anaerob berat, aspirasi pneumonia",dosis:"3-4 x 600-900 mg/hari IV"},
+  {nama:"Metronidazole Infus 500mg/100ml",generik:"Metronidazol",golongan:"Antibiotik – Nitroimidazol",kategori:"Keras",bentuk:"Infus IV",kekuatan:"500 mg/100 ml",indikasi:"Infeksi anaerob berat, IAI, abses otak, C. difficile (alternatif)",dosis:"3 x 500 mg/hari IV (infus 30-60 menit)"},
+  {nama:"Tigecycline Injeksi 50mg",generik:"Tigesklin",golongan:"Antibiotik – Glisisilsiklin",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"50 mg/vial",indikasi:"Infeksi ESBL/MRSA, IAI, infeksi kulit berat – last resort",dosis:"Loading 100 mg IV, lalu 2 x 50 mg/hari IV"},
+  {nama:"Polymyxin B Injeksi 500.000 IU",generik:"Polimiksin B Sulfat",golongan:"Antibiotik – Polimiksin",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500.000 IU/vial",indikasi:"XDR/PDR gram negatif: Acinetobacter, Pseudomonas, Klebsiella carbapenem-resisten",dosis:"2 x 12.500-25.000 IU/kgBB/hari IV (infus 60 menit)"},
+  {nama:"Colistin Injeksi 150mg",generik:"Kolistimetat Na (Colistin)",golongan:"Antibiotik – Polimiksin",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"150 mg/vial",indikasi:"Infeksi XDR gram negatif (last resort): Acinetobacter, Pseudomonas, KPC",dosis:"Loading 9 MIU IV, Maintenance 4.5 MIU / 12 jam IV"},
+  {nama:"Fosfomycin Injeksi 4g",generik:"Fosfomisin Trometamol",golongan:"Antibiotik – Fosfomisit",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"4 g/vial",indikasi:"ISK komplikata, infeksi ESBL/MRSA (kombinasi)",dosis:"3-4 x 4-8 g/hari IV"},
+  {nama:"Rifampicin Kapsul 450mg",generik:"Rifampisin",golongan:"Antibiotik – Rifamisin",kategori:"Keras",bentuk:"Kapsul",kekuatan:"450 mg",indikasi:"TB (regimen HRZE), lepra, profilaksis meningitis",dosis:"1 x 450-600 mg/hari (sebelum makan)"},
+  {nama:"Rifampicin Kapsul 600mg",generik:"Rifampisin",golongan:"Antibiotik – Rifamisin",kategori:"Keras",bentuk:"Kapsul",kekuatan:"600 mg",indikasi:"TB, lepra, eradikasi karier meningokokus",dosis:"1 x 600 mg/hari (sebelum makan)"},
+  {nama:"Isoniazid (INH) 300mg",generik:"Isoniazid",golongan:"Antibiotik – Anti-TB",kategori:"Keras",bentuk:"Tablet",kekuatan:"300 mg",indikasi:"TB (regimen HRZE), profilaksis TB laten",dosis:"1 x 300 mg/hari (sebelum makan)"},
+  {nama:"Ethambutol 500mg",generik:"Etambutol HCl",golongan:"Antibiotik – Anti-TB",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"TB (regimen HRZE) – fase intensif",dosis:"1 x 15-25 mg/kgBB/hari"},
+  {nama:"Pyrazinamide 500mg",generik:"Pirazinamid",golongan:"Antibiotik – Anti-TB",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"TB (regimen HRZE) – fase intensif",dosis:"1 x 20-30 mg/kgBB/hari"},
+  {nama:"FDC HRZE (Kombipak)",generik:"Isoniazid+Rifampisin+Pirazinamid+Etambutol",golongan:"Antibiotik – Anti-TB FDC",kategori:"Keras",bentuk:"Tablet FDC",kekuatan:"75/150/400/275 mg",indikasi:"TB aktif – fase intensif (2 bulan pertama)",dosis:"Sesuai berat badan: 30-37 kg: 2 tab; 38-54 kg: 3 tab; 55-70 kg: 4 tab; >70 kg: 5 tab"},
+  {nama:"FDC HR (Kombipak Lanjutan)",generik:"Isoniazid+Rifampisin",golongan:"Antibiotik – Anti-TB FDC",kategori:"Keras",bentuk:"Tablet FDC",kekuatan:"150/150 mg",indikasi:"TB aktif – fase lanjutan (4 bulan)",dosis:"Sesuai berat badan, 1x/hari"},
+  {nama:"Fluconazole 150mg",generik:"Flukonazol",golongan:"Antijamur – Azol",kategori:"Keras",bentuk:"Kapsul",kekuatan:"150 mg",indikasi:"Kandidiasis vaginalis, kandidiasis orofaringeal",dosis:"1 x 150 mg dosis tunggal (vaginitis); 1 x 50-100 mg/hari 7-14 hari (orofaringeal)"},
+  {nama:"Fluconazole Infus 200mg/100ml",generik:"Flukonazol",golongan:"Antijamur – Azol",kategori:"Keras",bentuk:"Infus IV",kekuatan:"200 mg/100 ml",indikasi:"Kandidiasis invasif, meningitis kriptokokal, profilaksis antijamur",dosis:"1 x 200-400 mg/hari IV"},
+  {nama:"Voriconazole Tablet 200mg",generik:"Vorikonazol",golongan:"Antijamur – Azol Gol. II",kategori:"Keras",bentuk:"Tablet",kekuatan:"200 mg",indikasi:"Aspergillosis invasif, kandidiasis esofageal, infeksi Fusarium",dosis:"2 x 200 mg/hari (loading 2 x 400 mg hari pertama)"},
+  {nama:"Itraconazole 100mg",generik:"Itrakonazol",golongan:"Antijamur – Azol",kategori:"Keras",bentuk:"Kapsul",kekuatan:"100 mg",indikasi:"Kandidiasis, dermatofitosis, aspergillosis (alternatif)",dosis:"1-2 x 100-200 mg/hari (bersama makan)"},
+  {nama:"Nystatin Suspensi",generik:"Nistatin",golongan:"Antijamur – Polien",kategori:"Keras",bentuk:"Suspensi Oral",kekuatan:"100.000 IU/ml",indikasi:"Kandidiasis oral (thrush), kandidiasis GI",dosis:"4 x 1-5 ml/hari (kumur & telan)"},
+  {nama:"Acyclovir 400mg",generik:"Asiklovir",golongan:"Antivirus",kategori:"Keras",bentuk:"Tablet",kekuatan:"400 mg",indikasi:"Herpes simpleks, herpes genitalis, varisela",dosis:"3-5 x 200-800 mg/hari (tergantung indikasi)"},
+  {nama:"Acyclovir Injeksi 250mg",generik:"Asiklovir Na",golongan:"Antivirus",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"250 mg/vial",indikasi:"Herpes simpleks ensefalitis, herpes zoster berat, HSV neonatal",dosis:"3 x 5-10 mg/kgBB/hari IV (infus 1 jam)"},
+  {nama:"Oseltamivir 75mg",generik:"Oseltamivir Fosfat",golongan:"Antivirus",kategori:"Keras",bentuk:"Kapsul",kekuatan:"75 mg",indikasi:"Influenza A & B, profilaksis influenza",dosis:"Terapi: 2 x 75 mg/hari x 5 hari; Profilaksis: 1 x 75 mg/hari x 10 hari"},
+
+  // ── CAIRAN MAINTENANCE & RESUSITASI ──
+  // Kristaloid Isotonik
+  {nama:"NaCl 0.9% 500ml",generik:"Natrium Klorida",golongan:"Cairan Kristaloid – Isotonik",kategori:"Keras",bentuk:"Infus IV",kekuatan:"0.9% (154 mEq Na/L)",indikasi:"Dehidrasi isotonik, resusitasi cairan, pengencer obat IV, hiponatremia hipotonik",dosis:"Maintenance: 20-30 ml/kgBB/hari; Resusitasi: 500 ml-1 L bolus IV cepat"},
+  {nama:"NaCl 0.9% 100ml",generik:"Natrium Klorida",golongan:"Cairan Kristaloid – Isotonik",kategori:"Keras",bentuk:"Infus IV",kekuatan:"0.9%",indikasi:"Pelarut/pengencer obat IV, flush line, cairan maintenance anak",dosis:"Sesuai kebutuhan cairan atau sesuai resep"},
+  {nama:"Ringer Laktat (RL) 500ml",generik:"Na+/K+/Ca2+/Laktat",golongan:"Cairan Kristaloid – Isotonik Balanced",kategori:"Keras",bentuk:"Infus IV",kekuatan:"Na 130, K 4, Ca 2.7, Laktat 28 mEq/L",indikasi:"Pilihan pertama resusitasi, dehidrasi, diare, luka bakar, perioperatif",dosis:"Resusitasi: 10-20 ml/kgBB IV bolus; Maintenance: 1-2 ml/kgBB/jam"},
+  {nama:"Ringer Asetat (RA) 500ml",generik:"Na+/K+/Mg2+/Asetat",golongan:"Cairan Kristaloid – Isotonik Balanced",kategori:"Keras",bentuk:"Infus IV",kekuatan:"Na 130, K 4, Mg 1, Asetat 27 mEq/L",indikasi:"Resusitasi perioperatif, pasien gagal hati (alternatif RL), trauma",dosis:"Resusitasi: 10-20 ml/kgBB IV; Maintenance: 1-2 ml/kgBB/jam"},
+  {nama:"Dextrose 5% 500ml",generik:"Glukosa",golongan:"Cairan Kristaloid – Hipotonik",kategori:"Keras",bentuk:"Infus IV",kekuatan:"5% (50 g/L)",indikasi:"Maintenance cairan & kalori, hipoglikemia ringan, pelarut obat",dosis:"Maintenance: 60-150 ml/jam dewasa; Hipoglikemia: 100-200 ml infus cepat"},
+  {nama:"Dextrose 10% 500ml",generik:"Glukosa",golongan:"Cairan Kristaloid",kategori:"Keras",bentuk:"Infus IV",kekuatan:"10% (100 g/L)",indikasi:"Hipoglikemia berat, parenteral nutrition parsial, neonatal maintenance",dosis:"Hipoglikemia: 2-5 ml/kgBB IV bolus; Maintenance: sesuai GIR target"},
+  {nama:"Dextrose 40% 25ml",generik:"Glukosa Hipertonik",golongan:"Cairan – Hipertonik",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"40% (400 g/L)",indikasi:"Hipoglikemia berat/simptomatik, ensefalopati hipoglikemik",dosis:"25-50 ml IV bolus pelan (diencerkan), ulangi bila perlu"},
+  {nama:"NaCl 3% 500ml",generik:"Natrium Klorida Hipertonik",golongan:"Cairan Kristaloid – Hipertonik",kategori:"Keras",bentuk:"Infus IV",kekuatan:"3% (513 mEq Na/L)",indikasi:"Hiponatremia simptomatik berat (<120 mEq/L), TIK meningkat (alternatif)",dosis:"1-2 ml/kgBB/jam IV (ICU); koreksi max 10-12 mEq/L Na per 24 jam"},
+  {nama:"Dextrose 5% + NaCl 0.9% 500ml",generik:"Glukosa + Natrium Klorida",golongan:"Cairan Kristaloid – Campuran",kategori:"Keras",bentuk:"Infus IV",kekuatan:"D5 + NaCl 0.9%",indikasi:"Maintenance cairan + elektrolit, pasca operasi ringan",dosis:"Maintenance: 1-2 ml/kgBB/jam atau sesuai kebutuhan"},
+  {nama:"Dextrose 5% + NaCl 0.45% 500ml",generik:"Glukosa + NaCl Hipotonik",golongan:"Cairan Kristaloid – Campuran",kategori:"Keras",bentuk:"Infus IV",kekuatan:"D5 + NaCl 0.45%",indikasi:"Maintenance pediatrik (cairan 2/3 NS), dehidrasi isotonik dengan kebutuhan kalori",dosis:"Anak: 100/50/20 ml/kgBB/hari (Holliday-Segar)"},
+  {nama:"Dextrose 5% + RL 500ml",generik:"Glukosa + Ringer Laktat",golongan:"Cairan Kristaloid – Campuran",kategori:"Keras",bentuk:"Infus IV",kekuatan:"D5 + RL",indikasi:"Maintenance post-op dengan kebutuhan kalori & elektrolit",dosis:"1-2 ml/kgBB/jam atau sesuai kalkulasi maintenance"},
+
+  // Koloid
+  {nama:"Albumin 20% 100ml",generik:"Human Serum Albumin",golongan:"Cairan Koloid – Albumin",kategori:"Keras",bentuk:"Infus IV",kekuatan:"20% (200 g/L)",indikasi:"Hipoalbuminemia berat (<2 g/dL), SBP (peritonitis bakterial spontan), sindrom hepatorenal",dosis:"0.5-1 g/kgBB IV (infus 2-4 jam); SBP: 1.5 g/kgBB hari ke-1 + 1 g/kgBB hari ke-3"},
+  {nama:"Albumin 5% 250ml",generik:"Human Serum Albumin",golongan:"Cairan Koloid – Albumin",kategori:"Keras",bentuk:"Infus IV",kekuatan:"5% (50 g/L)",indikasi:"Resusitasi volume (alternatif kristaloid), hipovolemia dengan hipoalbuminemia",dosis:"250-500 ml IV (infus 15-30 menit)"},
+  {nama:"Hydroxyethyl Starch (HES) 6% 500ml",generik:"Hidroksiletil Pati",golongan:"Cairan Koloid – Sintetik",kategori:"Keras",bentuk:"Infus IV",kekuatan:"6% HES 130/0.4",indikasi:"Ekspansi volume intravaskular, hipovolemia pre/intraoperatif (hindari pada sepsis berat/AKI)",dosis:"10-30 ml/kgBB IV; max 50 ml/kgBB/hari"},
+  {nama:"Gelatin 4% 500ml",generik:"Suksinilated Gelatin",golongan:"Cairan Koloid – Gelatin",kategori:"Keras",bentuk:"Infus IV",kekuatan:"4%",indikasi:"Resusitasi volume, hipovolemia perioperatif",dosis:"500-1000 ml IV sesuai respons hemodinamik"},
+  {nama:"Dextran 70 6% 500ml",generik:"Dekstran 70",golongan:"Cairan Koloid – Dekstran",kategori:"Keras",bentuk:"Infus IV",kekuatan:"6%",indikasi:"Ekspansi volume plasma, pencegahan tromboemboli pasca operasi",dosis:"500 ml IV (hari pertama); max 1000 ml/hari"},
+
+  // Elektrolit & Koreksi
+  {nama:"KCl Injeksi 7.46% 25ml",generik:"Kalium Klorida",golongan:"Elektrolit – Kalium",kategori:"Keras",bentuk:"Injeksi IV (harus diencerkan)",kekuatan:"7.46% (1 mEq/ml)",indikasi:"Hipokalemia (K <3.5 mEq/L), suplemen kalium pada malnutrisi/diuretik",dosis:"Koreksi: 10-20 mEq/jam IV (max 40 mEq/jam dalam kondisi darurat, monitor EKG)"},
+  {nama:"KCl Oral Tablet 500mg",generik:"Kalium Klorida",golongan:"Elektrolit – Kalium",kategori:"Keras",bentuk:"Tablet Lepas Lambat",kekuatan:"500 mg (6.7 mEq K)",indikasi:"Hipokalemia ringan-sedang, suplementasi kalium rutin pada diuretik",dosis:"2-4 x 1-2 tablet/hari (bersama makan)"},
+  {nama:"MgSO4 20% Injeksi 25ml",generik:"Magnesium Sulfat",golongan:"Elektrolit – Magnesium",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"20% (0.8 mEq/ml)",indikasi:"Eklamsia/preeklamsia berat, hipomagnesemia, aritmia (Torsades de pointes), asma refrakter",dosis:"Eklamsia: Loading 4-6 g IV 15-20 mnt, lalu 1-2 g/jam; Hipomagnesemia: 1-2 g IV"},
+  {nama:"MgSO4 40% Injeksi 25ml",generik:"Magnesium Sulfat",golongan:"Elektrolit – Magnesium",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"40% (1.6 mEq/ml)",indikasi:"Eklamsia berat, hipomagnesemia berat",dosis:"Diencerkan sebelum diberikan; sesuai protokol eklamsia"},
+  {nama:"NaHCO3 8.4% Injeksi 25ml",generik:"Natrium Bikarbonat",golongan:"Elektrolit – Bikarbonat",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"8.4% (1 mEq/ml)",indikasi:"Asidosis metabolik berat (pH <7.1), henti jantung, hiperkalemia emergensi",dosis:"1-2 mEq/kgBB IV bolus (resusitasi); Koreksi terencana: 0.3 × BB × (target HCO3 – HCO3 aktual)"},
+  {nama:"Calcium Gluconate Injeksi 10% 10ml",generik:"Kalsium Glukonat",golongan:"Elektrolit – Kalsium",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"10% (0.45 mEq Ca/ml)",indikasi:"Hipokalsemia simptomatik, hiperkalemia emergensi (stabilisasi membran), hipermagnesemia",dosis:"Hipokalsemia: 1-2 g (10-20 ml) IV pelan 10 menit; Hiperkalemia: 1 g IV bolus 2-3 mnt (monitor EKG)"},
+  {nama:"Phosphate Injeksi (KH2PO4) 500mg",generik:"Kalium Dihidrogen Fosfat",golongan:"Elektrolit – Fosfat",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/vial",indikasi:"Hipofosfatemia sedang-berat (<1.5 mg/dL), refeeding syndrome",dosis:"0.08-0.32 mmol/kgBB IV (4-6 jam); sesuai kadar fosfat serum"},
+
+  // Cairan Nutrisi Parenteral
+  {nama:"Aminofluid 500ml",generik:"Asam Amino + Elektrolit",golongan:"Nutrisi Parenteral – Amino Acid",kategori:"Keras",bentuk:"Infus IV",kekuatan:"Per kantong",indikasi:"Nutrisi parenteral parsial, hipoalbuminemia, pasca operasi GI",dosis:"500-1000 ml/hari IV (infus lambat 8-12 jam)"},
+  {nama:"Aminosteril 10% 500ml",generik:"Asam Amino 10%",golongan:"Nutrisi Parenteral – Amino Acid",kategori:"Keras",bentuk:"Infus IV",kekuatan:"10%",indikasi:"Dukungan nitrogen pada malnutrisi, kritis, pasca operasi mayor",dosis:"0.8-1.5 g asam amino/kgBB/hari IV"},
+  {nama:"Nutriflex Peri (2-chamber bag) 1000ml",generik:"AA + Glukosa + Elektrolit",golongan:"Nutrisi Parenteral – TPN",kategori:"Keras",bentuk:"Infus IV",kekuatan:"Glukosa 5% + AA 4% per 1000ml",indikasi:"TPN perifer jangka pendek, nutrisi transisi",dosis:"1 kantong/hari IV (infus 16-24 jam)"},
+  {nama:"Kabiven (3-chamber bag) 1477ml",generik:"AA + Glukosa + Lipid + Elektrolit",golongan:"Nutrisi Parenteral – TPN All-in-One",kategori:"Keras",bentuk:"Infus IV (CVC)",kekuatan:"Per kantong 1477 ml",indikasi:"TPN sentral lengkap: pasien kritis, pasca operasi mayor, GI tidak berfungsi",dosis:"1 kantong/hari IV melalui CVC (infus 12-24 jam)"},
+  {nama:"Intralipid 20% 500ml",generik:"Emulsi Lemak Intravena",golongan:"Nutrisi Parenteral – Lipid",kategori:"Keras",bentuk:"Infus IV",kekuatan:"20%",indikasi:"Sumber kalori lemak pada TPN, defisiensi asam lemak esensial, antidot toksisitas anestesi lokal",dosis:"1-2 g lipid/kgBB/hari IV (infus lambat 20-24 jam)"},
+
+  // Cairan Khusus / Dialisis
+  {nama:"Manitol 20% 250ml",generik:"Manitol",golongan:"Diuretik Osmotik – Cairan Khusus",kategori:"Keras",bentuk:"Infus IV",kekuatan:"20% (200 g/L)",indikasi:"Edema serebri, peningkatan TIK, oligo-anuria pre-renal (dosis uji), glaukoma akut",dosis:"TIK: 0.25-1 g/kgBB IV bolus 15-30 menit, ulangi tiap 4-6 jam sesuai target osmolalitas"},
+  {nama:"Sorbitol 3% 3000ml",generik:"Sorbitol",golongan:"Cairan Irigasi",kategori:"Keras",bentuk:"Cairan Irigasi",kekuatan:"3%",indikasi:"Cairan irigasi TURP/bedah urologi endoskopik",dosis:"Irigasi kontinu selama prosedur, pantau tanda sindrom TUR"},
+  {nama:"Water for Injection 10ml",generik:"Aqua pro Injection",golongan:"Pelarut / Pengencer",kategori:"Keras",bentuk:"Ampul",kekuatan:"10 ml/ampul",indikasi:"Pelarut obat injeksi, pengencer sebelum penyuntikan",dosis:"Sesuai kebutuhan pengenceran obat"},
+  {nama:"Water for Injection 25ml",generik:"Aqua pro Injection",golongan:"Pelarut / Pengencer",kategori:"Keras",bentuk:"Ampul",kekuatan:"25 ml/ampul",indikasi:"Pelarut obat injeksi dosis besar",dosis:"Sesuai kebutuhan pengenceran obat"},
+
+  // Produk Darah & Hemostatik
+  {nama:"Tranexamic Acid Injeksi 500mg",generik:"Asam Traneksamat",golongan:"Hemostatik – Antifibrinolitik",kategori:"Keras",bentuk:"Injeksi IV",kekuatan:"500 mg/5ml",indikasi:"Perdarahan akut (trauma, PPH, bedah), angioedema herediter",dosis:"Loading 1 g IV (10 menit), lanjut 1 g IV 8 jam kemudian; atau 3 x 500 mg/hari IV"},
+  {nama:"Tranexamic Acid Tablet 500mg",generik:"Asam Traneksamat",golongan:"Hemostatik – Antifibrinolitik",kategori:"Keras",bentuk:"Tablet",kekuatan:"500 mg",indikasi:"Perdarahan menstruasi berlebih, epistaksis berulang, perdarahan pasca prosedur",dosis:"3-4 x 500-1000 mg/hari"},
+  {nama:"Phytomenadione (Vitamin K1) Injeksi 10mg",generik:"Fitomenadion",golongan:"Hemostatik – Vitamin K",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"10 mg/ml",indikasi:"Perdarahan akibat warfarin/antikoagulan, defisiensi vitamin K, penyakit hati",dosis:"Warfarin reversal: 2.5-10 mg IV pelan; Defisiensi: 10 mg IM/IV"},
+  {nama:"Etamsylate Injeksi 250mg",generik:"Etamsilat",golongan:"Hemostatik",kategori:"Keras",bentuk:"Injeksi IV/IM",kekuatan:"250 mg/2ml",indikasi:"Perdarahan kapiler: PPH, epistaksis, hematuria, perdarahan pasca bedah",dosis:"3-4 x 250-500 mg/hari IV/IM"},
+  {nama:"Fresh Frozen Plasma (FFP) 200ml",generik:"Plasma Segar Beku",golongan:"Produk Darah",kategori:"Keras",bentuk:"Infus IV",kekuatan:"Per kantong ~200 ml",indikasi:"Defisiensi faktor koagulasi, DIC, reversal warfarin emergensi, TTP",dosis:"10-15 ml/kgBB IV (infus setelah thawing, habiskan dalam 4 jam)"},
+
+  // ── BMHP – ALAT SUNTIK & JARUM ──
+  {nama:"Syringe 1 ml (Tuberculin)",generik:"Spuit Tuberkulin",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"1 ml",indikasi:"Injeksi intrakutan (mantoux/PPD), injeksi volume sangat kecil, vaksinasi",dosis:"Sekali pakai; buang ke safety box setelah digunakan"},
+  {nama:"Syringe 3 ml",generik:"Spuit 3 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"3 ml",indikasi:"Injeksi SC/IM/IV volume kecil, pengambilan sampel darah kecil",dosis:"Sekali pakai"},
+  {nama:"Syringe 5 ml",generik:"Spuit 5 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"5 ml",indikasi:"Injeksi IM/IV, pengenceran obat, aspirasi cairan",dosis:"Sekali pakai"},
+  {nama:"Syringe 10 ml",generik:"Spuit 10 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"10 ml",indikasi:"Injeksi IV, flush line, aspirasi cairan, pengenceran obat IV",dosis:"Sekali pakai"},
+  {nama:"Syringe 20 ml",generik:"Spuit 20 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"20 ml",indikasi:"Aspirasi cairan pleura/asites (diagnostik kecil), irigasi luka, pengenceran obat",dosis:"Sekali pakai"},
+  {nama:"Syringe 50 ml",generik:"Spuit 50 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"50 ml",indikasi:"Feeding melalui NGT, irigasi buli/luka besar, aspirasi cairan, syringe pump",dosis:"Sekali pakai / ganti tiap 24 jam jika digunakan syringe pump"},
+  {nama:"Syringe Insulin 0.5 ml U-100",generik:"Spuit Insulin 0.5 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"0.5 ml / 50 unit",indikasi:"Injeksi insulin SC dosis ≤50 unit, heparin SC",dosis:"Sekali pakai; buang ke safety box"},
+  {nama:"Syringe Insulin 1 ml U-100",generik:"Spuit Insulin 1 ml",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Syringe",kekuatan:"1 ml / 100 unit",indikasi:"Injeksi insulin SC dosis >50 unit",dosis:"Sekali pakai; buang ke safety box"},
+  {nama:"Pen Needle Microfine 4mm 32G",generik:"Jarum Pen Insulin Microfine 4mm",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Pen Needle",kekuatan:"4 mm / 32G",indikasi:"Injeksi insulin via pen injector pada pasien kurus/anak, meminimalkan nyeri",dosis:"Sekali pakai; ganti tiap injeksi"},
+  {nama:"Pen Needle Microfine 6mm 31G",generik:"Jarum Pen Insulin Microfine 6mm",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Pen Needle",kekuatan:"6 mm / 31G",indikasi:"Injeksi insulin via pen injector, dewasa standar",dosis:"Sekali pakai; ganti tiap injeksi"},
+  {nama:"Pen Needle Microfine 8mm 31G",generik:"Jarum Pen Insulin Microfine 8mm",golongan:"BMHP – Alat Suntik",kategori:"Bebas",bentuk:"Pen Needle",kekuatan:"8 mm / 31G",indikasi:"Injeksi insulin via pen injector, pasien dengan jaringan SC lebih tebal",dosis:"Sekali pakai; ganti tiap injeksi"},
+  {nama:"Jarum Suntik 18G",generik:"Jarum 18G",golongan:"BMHP – Jarum",kategori:"Bebas",bentuk:"Jarum",kekuatan:"18 Gauge / 1.5 inci",indikasi:"Penarikan obat dari vial/ampul, pungsi vena besar, pemberian produk darah",dosis:"Sekali pakai"},
+  {nama:"Needle 18G (Drawing Needle)",generik:"Jarum Penarikan Obat 18G",golongan:"BMHP – Jarum",kategori:"Bebas",bentuk:"Drawing Needle",kekuatan:"18 Gauge",indikasi:"Khusus penarikan obat dari ampul/vial sebelum diganti jarum injeksi, mencegah partikel kaca masuk syringe",dosis:"Sekali pakai; ganti dengan jarum injeksi sebelum menyuntik"},
+  {nama:"Jarum Suntik 20G",generik:"Jarum 20G",golongan:"BMHP – Jarum",kategori:"Bebas",bentuk:"Jarum",kekuatan:"20 Gauge / 1.5 inci",indikasi:"Injeksi IM dewasa, penarikan obat, akses vena",dosis:"Sekali pakai"},
+  {nama:"Jarum Suntik 23G",generik:"Jarum 23G",golongan:"BMHP – Jarum",kategori:"Bebas",bentuk:"Jarum",kekuatan:"23 Gauge / 1 inci",indikasi:"Injeksi SC/IM anak dan dewasa kurus, pengambilan darah arteri",dosis:"Sekali pakai"},
+  {nama:"Jarum Suntik 25G",generik:"Jarum 25G",golongan:"BMHP – Jarum",kategori:"Bebas",bentuk:"Jarum",kekuatan:"25 Gauge / 5/8 inci",indikasi:"Injeksi SC (insulin, heparin), injeksi IC, vaksinasi anak",dosis:"Sekali pakai"},
+  {nama:"Jarum Suntik 26G",generik:"Jarum 26G",golongan:"BMHP – Jarum",kategori:"Bebas",bentuk:"Jarum",kekuatan:"26 Gauge",indikasi:"Injeksi SC neonatus, injeksi intrakutan",dosis:"Sekali pakai"},
+
+  // ── BMHP – AKSES VASKULAR ──
+  {nama:"IV Catheter (Abocath) 14G",generik:"Kateter IV 14G",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"IV Catheter",kekuatan:"14 Gauge",indikasi:"Resusitasi cairan masif, transfusi cepat, trauma",dosis:"Ganti setiap 72-96 jam atau bila ada tanda infeksi/flebitis"},
+  {nama:"IV Catheter (Abocath) 16G",generik:"Kateter IV 16G",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"IV Catheter",kekuatan:"16 Gauge",indikasi:"Transfusi darah, cairan cepat, bedah",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"IV Catheter (Abocath) 18G",generik:"Kateter IV 18G",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"IV Catheter",kekuatan:"18 Gauge",indikasi:"Akses IV standar dewasa, pemberian obat/cairan rutin",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"IV Catheter (Abocath) 20G",generik:"Kateter IV 20G",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"IV Catheter",kekuatan:"20 Gauge",indikasi:"Akses IV standar, pasien dengan vena kecil",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"IV Catheter (Abocath) 22G",generik:"Kateter IV 22G",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"IV Catheter",kekuatan:"22 Gauge",indikasi:"Anak, lansia, vena kecil",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"IV Catheter (Abocath) 24G",generik:"Kateter IV 24G",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"IV Catheter",kekuatan:"24 Gauge",indikasi:"Neonatus, bayi, anak sangat kecil, vena superfisial halus",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"Infus Set Dewasa",generik:"Set Infus Dewasa",golongan:"BMHP – Set Infus",kategori:"Bebas",bentuk:"Set Infus",kekuatan:"20 tetes/ml",indikasi:"Pemberian cairan IV, obat infus, produk darah",dosis:"Ganti setiap 72-96 jam (atau 24 jam untuk produk darah/lipid)"},
+  {nama:"Infus Set Anak (Microdrip)",generik:"Set Infus Mikrodrip",golongan:"BMHP – Set Infus",kategori:"Bebas",bentuk:"Set Infus Mikro",kekuatan:"60 tetes/ml",indikasi:"Pemberian cairan presisi pada anak, neonatus, ICU",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"Infus Set Transfusi Darah",generik:"Set Transfusi",golongan:"BMHP – Set Infus",kategori:"Bebas",bentuk:"Set Transfusi",kekuatan:"Filter 170-200 µm",indikasi:"Transfusi PRC, WB, FFP, trombosit",dosis:"Ganti setiap 1-2 unit darah atau setiap 4 jam"},
+  {nama:"Extension Tube 150cm",generik:"Selang Ekstensi IV",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"Extension Set",kekuatan:"150 cm",indikasi:"Perpanjangan jalur infus, koneksi syringe pump ke akses IV",dosis:"Ganti bersama infus set"},
+  {nama:"Three Way Stopcock",generik:"Three Way / Stopcock 3 Arah",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"Konektor",kekuatan:"Per buah",indikasi:"Pemberian obat IV ganda tanpa menghentikan infus utama",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"Needle-free Connector (NFC)",generik:"Konektor Tanpa Jarum",golongan:"BMHP – Akses Vaskular",kategori:"Bebas",bentuk:"Konektor",kekuatan:"Per buah",indikasi:"Injeksi IV tanpa jarum melalui akses vena sentral/perifer (pencegahan needlestick)",dosis:"Ganti setiap 72-96 jam"},
+  {nama:"CVC Kit 7Fr Triple Lumen",generik:"Kateter Vena Sentral 3 Lumen",golongan:"BMHP – Akses Vaskular",kategori:"Keras",bentuk:"CVC Kit",kekuatan:"7 French / 20 cm",indikasi:"Akses vena sentral: nutrisi parenteral, pemantauan CVP, obat vasoaktif, akses vena sulit",dosis:"Ganti ≤14 hari atau bila ada komplikasi; dressing ganti 48-72 jam"},
+  {nama:"Arterial Line Kit 20G",generik:"Kateter Arteri 20G",golongan:"BMHP – Akses Vaskular",kategori:"Keras",bentuk:"Arterial Catheter Kit",kekuatan:"20 Gauge",indikasi:"Pemantauan tekanan darah invasif (IABP), pengambilan ABG serial, ICU",dosis:"Ganti bila ada tanda infeksi atau ≤5-7 hari"},
+
+  // ── BMHP – KATETER & DRAINASE ──
+  {nama:"Kateter Urin Foley 14Fr",generik:"Foley Catheter 14Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Kateter Urin",kekuatan:"14 French / 2-way",indikasi:"Retensi urin, monitoring urine output, inkontinensia berat, operasi",dosis:"Ganti setiap 4-8 minggu; fiksasi dan perawatan harian"},
+  {nama:"Kateter Urin Foley 16Fr",generik:"Foley Catheter 16Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Kateter Urin",kekuatan:"16 French / 2-way",indikasi:"Kateterisasi urin dewasa standar",dosis:"Ganti setiap 4-8 minggu"},
+  {nama:"Kateter Urin Foley 18Fr",generik:"Foley Catheter 18Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Kateter Urin",kekuatan:"18 French / 2-way",indikasi:"Kateterisasi urin dewasa, hematuria (irigasi buli)",dosis:"Ganti setiap 4-8 minggu"},
+  {nama:"Kateter Urin Foley 3-Way 18Fr",generik:"Foley Catheter 3-Way 18Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Kateter Urin 3-Way",kekuatan:"18 French / 3-way",indikasi:"Irigasi kandung kemih (hematuria, post-TURP)",dosis:"Irigasi kontinu; ganti sesuai kondisi"},
+  {nama:"Urine Bag 2 Liter",generik:"Kantong Urin 2L",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Urine Bag",kekuatan:"2000 ml",indikasi:"Penampung urin pada kateterisasi, monitoring output",dosis:"Ganti setiap 5-7 hari atau bila penuh/bocor"},
+  {nama:"NGT (Nasogastric Tube) 14Fr",generik:"Selang Nasogastrik 14Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"NGT",kekuatan:"14 French",indikasi:"Dekompresi lambung, feeding enteral, lavage lambung",dosis:"Ganti setiap 4-8 minggu; verifikasi posisi sebelum digunakan"},
+  {nama:"NGT (Nasogastric Tube) 16Fr",generik:"Selang Nasogastrik 16Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"NGT",kekuatan:"16 French",indikasi:"Feeding enteral dewasa, dekompresi lambung",dosis:"Ganti setiap 4-8 minggu"},
+  {nama:"NGT (Nasogastric Tube) 18Fr",generik:"Selang Nasogastrik 18Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"NGT",kekuatan:"18 French",indikasi:"Dekompresi pascaoperasi, lavage lambung pada dewasa besar",dosis:"Ganti setiap 4-8 minggu"},
+  {nama:"Feeding Tube 8Fr",generik:"Selang Makan 8Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Feeding Tube",kekuatan:"8 French",indikasi:"Feeding enteral anak dan bayi, post-pyloric feeding",dosis:"Ganti setiap 3-4 minggu"},
+  {nama:"Chest Tube 28Fr",generik:"Selang Thorax 28Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Keras",bentuk:"Chest Tube",kekuatan:"28 French",indikasi:"Drainase pneumothorax sedang-besar, efusi pleura, hemothorax",dosis:"Lepas setelah produksi <100-150 ml/hari dan paru mengembang"},
+  {nama:"Chest Tube 32Fr",generik:"Selang Thorax 32Fr",golongan:"BMHP – Kateter & Drainase",kategori:"Keras",bentuk:"Chest Tube",kekuatan:"32 French",indikasi:"Hemothorax, empiema, efusi pleura masif",dosis:"Lepas setelah produksi <100-150 ml/hari"},
+  {nama:"Underwater Seal Drainage (WSD) Set",generik:"Set WSD / Botol Drainase",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"WSD Set",kekuatan:"Per set",indikasi:"Sistem drainase sealed untuk chest tube (pleura)",dosis:"Ganti botol bila penuh atau setiap 5-7 hari"},
+  {nama:"Drain Redon 10",generik:"Drain Redon / Jackson-Pratt 10mm",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Drain Bedah",kekuatan:"10 mm",indikasi:"Drainase luka operasi: tiroid, payudara, hernia, bedah abdomen",dosis:"Lepas bila produksi <20-30 ml/hari"},
+  {nama:"Drain Redon 14",generik:"Drain Redon / Jackson-Pratt 14mm",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Drain Bedah",kekuatan:"14 mm",indikasi:"Drainase luka operasi mayor: kolon, hepatobilier, ginekologi",dosis:"Lepas bila produksi <30-50 ml/hari"},
+  {nama:"Penrose Drain",generik:"Drain Penrose",golongan:"BMHP – Kateter & Drainase",kategori:"Bebas",bentuk:"Drain Lateks",kekuatan:"Per cm",indikasi:"Drainase pasif luka atau kavitas abses",dosis:"Tarik bertahap sesuai kondisi luka"},
+
+  // ── BMHP – KASA & PENUTUP LUKA ──
+  {nama:"Kasa Steril 4x4 cm",generik:"Kasa Non-Woven Steril 4x4 cm",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Steril",kekuatan:"4x4 cm / 8 ply",indikasi:"Penutup luka kecil, debridement, pembersihan luka",dosis:"Ganti setiap 1-2 hari atau bila basah/kotor"},
+  {nama:"Kasa Steril 7.5x7.5 cm",generik:"Kasa Non-Woven Steril 7.5x7.5 cm",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Steril",kekuatan:"7.5x7.5 cm / 8 ply",indikasi:"Penutup luka sedang, perawatan luka bedah",dosis:"Ganti setiap 1-2 hari atau bila basah/kotor"},
+  {nama:"Kasa Steril 10x10 cm",generik:"Kasa Non-Woven Steril 10x10 cm",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Steril",kekuatan:"10x10 cm / 8 ply",indikasi:"Penutup luka besar, packing luka, dressing post-op",dosis:"Ganti setiap 1-2 hari"},
+  {nama:"Kasa Rol Non-Steril 5cm x 5m",generik:"Kasa Rol Non-Steril",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Gulungan",kekuatan:"5 cm x 5 m",indikasi:"Pembalut luka, fiksasi dressing, perban",dosis:"Sesuai kebutuhan; ganti saat kotor/basah"},
+  {nama:"Kasa Rol Non-Steril 10cm x 5m",generik:"Kasa Rol Non-Steril",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Gulungan",kekuatan:"10 cm x 5 m",indikasi:"Pembalut luka besar, kompresi, imobilisasi",dosis:"Sesuai kebutuhan"},
+  {nama:"Kasa Vaselin (Petrolatum Gauze)",generik:"Kasa Vaselin / Kasa Berlemak",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Berlemak",kekuatan:"Per lembar",indikasi:"Luka granulasi, luka bakar derajat II, luka skin graft",dosis:"Ganti setiap 2-3 hari; jangan lengket ke jaringan"},
+  {nama:"Kasa Betadin (Povidone Iodine Gauze)",generik:"Kasa Povidon Iodin",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Kasa Antiseptik",kekuatan:"Per lembar",indikasi:"Packing luka infeksi, luka kronik, luka diabetik terinfeksi",dosis:"Ganti setiap 1-2 hari; hindari luka granulasi bersih"},
+  {nama:"Plester Luka Transparan 10x12 cm",generik:"Film Dressing Transparan",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Transparent Film",kekuatan:"10x12 cm",indikasi:"Fiksasi CVC/kateter IV, luka superfisial kecil, area kulit berisiko",dosis:"Ganti setiap 5-7 hari atau bila tepi terlepas"},
+  {nama:"Hydrocolloid Dressing 10x10 cm",generik:"Dressing Hidrokoloid",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Hydrocolloid",kekuatan:"10x10 cm",indikasi:"Luka tekanan derajat II, luka kronik superfisial, area proteksi kulit",dosis:"Ganti setiap 3-5 hari atau bila menggelembung/bocor"},
+  {nama:"Foam Dressing 10x10 cm",generik:"Dressing Busa Absorben",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Foam Dressing",kekuatan:"10x10 cm",indikasi:"Luka dengan eksudat sedang-tinggi: dekubitus, ulkus, luka kronik",dosis:"Ganti setiap 2-4 hari tergantung eksudat"},
+  {nama:"Alginate Dressing 5x5 cm",generik:"Dressing Alginat",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Alginate Sheet",kekuatan:"5x5 cm",indikasi:"Luka sangat eksudatif: dekubitus dalam, luka diabetik, kavitas",dosis:"Ganti bila jenuh atau setiap 1-3 hari"},
+  {nama:"Wound Closure Strip (Steristrip) 6x75mm",generik:"Plester Penutup Luka",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Wound Strip",kekuatan:"6x75 mm",indikasi:"Penutupan luka insisi bersih kecil, penguatan jahitan, luka ringan",dosis:"Biarkan lepas sendiri 5-7 hari atau bila kendur"},
+  {nama:"Plester Hypallergenic 5cm x 5m",generik:"Micropore / Plester Hipoalergenik",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Plester Kertas",kekuatan:"5 cm x 5 m",indikasi:"Fiksasi dressing, plester kulit sensitif",dosis:"Ganti bersama dressing"},
+  {nama:"Micropore 1.25cm x 9m",generik:"Plester Kertas Hipoalergenik",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Plester Kertas",kekuatan:"1.25 cm x 9 m",indikasi:"Fiksasi NGT, ETT, selang, dressing kecil, plester kulit sensitif",dosis:"Ganti bersama dressing atau bila tidak melekat"},
+  {nama:"Micropore 2.5cm x 9m",generik:"Plester Kertas Hipoalergenik",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Plester Kertas",kekuatan:"2.5 cm x 9 m",indikasi:"Fiksasi dressing sedang, plester kateter/infus, kulit sensitif",dosis:"Ganti bersama dressing atau bila tidak melekat"},
+  {nama:"Elastis Bandage 10cm x 4.5m",generik:"Perban Elastis",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Perban Elastis",kekuatan:"10 cm x 4.5 m",indikasi:"Kompresi edema, sprain, perban pasca venflection, imobilisasi ringan",dosis:"Sesuai kebutuhan; lepas saat tidur jika kompresi"},
+  {nama:"Cotton Ball Steril",generik:"Bola Kapas Steril",golongan:"BMHP – Kasa & Penutup Luka",kategori:"Bebas",bentuk:"Cotton Ball",kekuatan:"Per biji",indikasi:"Aplikasi antiseptik, pembersihan luka kecil, hemostasis titik tusukan",dosis:"Sekali pakai"},
+  {nama:"Swab Alkohol 70%",generik:"Alcohol Swab / Alkohol Isopropil Pad",golongan:"BMHP – Antiseptik",kategori:"Bebas",bentuk:"Swab",kekuatan:"70% isopropanol",indikasi:"Desinfeksi kulit pre-injeksi, pre-pungsi, pembersihan permukaan",dosis:"Sekali pakai; biarkan kering sebelum prosedur"},
+
+  // ── BMHP – SARUNG TANGAN & APD ──
+  {nama:"Sarung Tangan Steril 6.5",generik:"Surgical Glove Steril 6.5",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Bedah",kekuatan:"Ukuran 6.5",indikasi:"Prosedur bedah dan tindakan steril aseptik",dosis:"Sekali pakai; ganti bila robek atau terkontaminasi"},
+  {nama:"Sarung Tangan Steril 7.0",generik:"Surgical Glove Steril 7.0",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Bedah",kekuatan:"Ukuran 7.0",indikasi:"Prosedur bedah dan tindakan steril aseptik",dosis:"Sekali pakai"},
+  {nama:"Sarung Tangan Steril 7.5",generik:"Surgical Glove Steril 7.5",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Bedah",kekuatan:"Ukuran 7.5",indikasi:"Prosedur bedah dan tindakan steril aseptik",dosis:"Sekali pakai"},
+  {nama:"Sarung Tangan Steril 8.0",generik:"Surgical Glove Steril 8.0",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Bedah",kekuatan:"Ukuran 8.0",indikasi:"Prosedur bedah dan tindakan steril aseptik",dosis:"Sekali pakai"},
+  {nama:"Sarung Tangan Periksa (Non-Steril) S",generik:"Examination Glove Non-Steril S",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Periksa",kekuatan:"Small",indikasi:"Pemeriksaan fisik, perawatan luka non-steril, tindakan non-aseptik",dosis:"Sekali pakai"},
+  {nama:"Sarung Tangan Periksa (Non-Steril) M",generik:"Examination Glove Non-Steril M",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Periksa",kekuatan:"Medium",indikasi:"Pemeriksaan fisik, perawatan luka non-steril",dosis:"Sekali pakai"},
+  {nama:"Sarung Tangan Periksa (Non-Steril) L",generik:"Examination Glove Non-Steril L",golongan:"BMHP – APD & Sterilitas",kategori:"Bebas",bentuk:"Sarung Tangan Periksa",kekuatan:"Large",indikasi:"Pemeriksaan fisik, perawatan luka non-steril",dosis:"Sekali pakai"},
+
+  // ── BMHP – SELANG PERNAFASAN & AIRWAY ──
+  {nama:"Nasal Kanul Oksigen Dewasa",generik:"Nasal Cannula Dewasa",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Nasal Cannula",kekuatan:"Flow 1-6 LPM",indikasi:"Terapi oksigen ringan-sedang (SpO₂ 90-95%), post-op, PPOK stabil",dosis:"1-6 LPM; ganti setiap 7 hari atau bila kotor"},
+  {nama:"Nasal Kanul Oksigen Anak",generik:"Nasal Cannula Anak",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Nasal Cannula",kekuatan:"Flow 0.5-4 LPM",indikasi:"Terapi oksigen anak",dosis:"0.5-4 LPM; ganti setiap 7 hari"},
+  {nama:"Simple Mask Oksigen Dewasa",generik:"Masker Oksigen Sederhana",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Simple Mask",kekuatan:"FiO₂ ~35-55% (Flow 6-10 LPM)",indikasi:"Hipoksemia sedang, SpO₂ <90% tidak responsif dengan nasal kanul",dosis:"6-10 LPM; min 6 LPM untuk mencegah rebreathing CO₂"},
+  {nama:"Non-Rebreathing Mask (NRM) Dewasa",generik:"Masker NRM Dewasa",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"NRM",kekuatan:"FiO₂ ~70-90% (Flow 10-15 LPM)",indikasi:"Hipoksemia berat, keracunan CO, distress napas akut",dosis:"10-15 LPM; pastikan reservoir terisi sebelum dipakai"},
+  {nama:"Venturi Mask Dewasa (Set Lengkap)",generik:"Masker Venturi",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Venturi Mask",kekuatan:"FiO₂ 24-50% (adjustable)",indikasi:"PPOK dengan hipoksemia (target SpO₂ 88-92%), pasien dengan risiko hiperkarbik",dosis:"Sesuai diluter yang dipasang (24%=2LPM, 28%=4LPM, 35%=8LPM, 40%=10LPM, 50%=15LPM)"},
+  {nama:"Nebulizer Mask Dewasa",generik:"Masker Nebulisasi Dewasa",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Nebulizer Mask",kekuatan:"Per set",indikasi:"Nebulisasi bronkodilator, mukolitik, steroid inhalasi",dosis:"Ganti setiap 7 hari atau setelah selesai sesi; bilas setiap pemakaian"},
+  {nama:"ETT (Endotracheal Tube) 7.0 Cuffed",generik:"Pipa Endotrakeal 7.0 mm",golongan:"BMHP – Airway & Oksigen",kategori:"Keras",bentuk:"Endotracheal Tube",kekuatan:"ID 7.0 mm (Cuffed)",indikasi:"Intubasi dewasa perempuan, ventilasi mekanik",dosis:"Sekali pakai; ganti bila ada indikasi atau setelah 7 hari"},
+  {nama:"ETT (Endotracheal Tube) 7.5 Cuffed",generik:"Pipa Endotrakeal 7.5 mm",golongan:"BMHP – Airway & Oksigen",kategori:"Keras",bentuk:"Endotracheal Tube",kekuatan:"ID 7.5 mm (Cuffed)",indikasi:"Intubasi dewasa laki-laki, ventilasi mekanik",dosis:"Sekali pakai"},
+  {nama:"ETT (Endotracheal Tube) 8.0 Cuffed",generik:"Pipa Endotrakeal 8.0 mm",golongan:"BMHP – Airway & Oksigen",kategori:"Keras",bentuk:"Endotracheal Tube",kekuatan:"ID 8.0 mm (Cuffed)",indikasi:"Intubasi dewasa laki-laki besar, bronkoskopi",dosis:"Sekali pakai"},
+  {nama:"OPA (Oropharyngeal Airway) No. 3",generik:"Guedel / OPA No. 3",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"OPA",kekuatan:"Ukuran 3 (80 mm)",indikasi:"Menjaga jalan napas atas pada pasien tidak sadar, pre-intubasi",dosis:"Tidak perlu diganti jika digunakan sementara; bersihkan setelah digunakan"},
+  {nama:"OPA (Oropharyngeal Airway) No. 4",generik:"Guedel / OPA No. 4",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"OPA",kekuatan:"Ukuran 4 (90 mm)",indikasi:"Menjaga jalan napas atas dewasa rata-rata",dosis:"Bersihkan setelah digunakan"},
+  {nama:"LMA (Laryngeal Mask Airway) Ukuran 3",generik:"LMA / Sungkup Laring No. 3",golongan:"BMHP – Airway & Oksigen",kategori:"Keras",bentuk:"LMA",kekuatan:"Ukuran 3 (30-50 kg)",indikasi:"Airway alternatif pada anestesi umum, rescue airway gagal intubasi",dosis:"Sterilisasi dan dapat digunakan ulang (max 40x) sesuai protokol"},
+  {nama:"Suction Catheter 12Fr",generik:"Kateter Suction 12Fr",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Suction Catheter",kekuatan:"12 French",indikasi:"Suction sekret jalan napas atas pada pasien tersedasi/terintubasi",dosis:"Sekali pakai; ganti setelah setiap sesi suction"},
+  {nama:"Suction Catheter 14Fr",generik:"Kateter Suction 14Fr",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Suction Catheter",kekuatan:"14 French",indikasi:"Suction sekret jalan napas, pasien dengan ETT",dosis:"Sekali pakai"},
+  {nama:"Yankauer Suction Tip",generik:"Yankauer / Suction Orofaring",golongan:"BMHP – Airway & Oksigen",kategori:"Bebas",bentuk:"Yankauer",kekuatan:"Per buah",indikasi:"Suction orofaring, sekret kental, penghisapan darah di rongga mulut",dosis:"Sekali pakai atau bersihkan setiap pemakaian"},
+
+  // ── BMHP – JAHIT LUKA & BEDAH ──
+  {nama:"Benang Chromic Catgut 2-0",generik:"Benang Absorbable Chromic 2-0",golongan:"BMHP – Benang Bedah",kategori:"Bebas",bentuk:"Benang Bedah Absorbable",kekuatan:"2-0",indikasi:"Jahit jaringan dalam yang memerlukan dukungan 10-21 hari: fasia, otot",dosis:"Sekali pakai per set"},
+  {nama:"Benang Polyglactin (Vicryl) 2-0",generik:"Benang Absorbable Polyglactin 2-0",golongan:"BMHP – Benang Bedah",kategori:"Bebas",bentuk:"Benang Bedah Absorbable Sintetik",kekuatan:"2-0",indikasi:"Jahit jaringan dalam: peritoneum, otot, subkutan",dosis:"Sekali pakai per set"},
+  {nama:"Benang Polyglactin (Vicryl) 3-0",generik:"Benang Absorbable Polyglactin 3-0",golongan:"BMHP – Benang Bedah",kategori:"Bebas",bentuk:"Benang Bedah Absorbable Sintetik",kekuatan:"3-0",indikasi:"Jahit subkutan, fascia tipis, mukosa",dosis:"Sekali pakai per set"},
+  {nama:"Benang Nylon Non-Absorbable 2-0",generik:"Benang Non-Absorbable Nylon 2-0",golongan:"BMHP – Benang Bedah",kategori:"Bebas",bentuk:"Benang Bedah Non-Absorbable",kekuatan:"2-0",indikasi:"Jahit kulit luar: luka laserasi, insisi bedah",dosis:"Angkat jahitan setelah 7-14 hari tergantung lokasi"},
+  {nama:"Benang Nylon Non-Absorbable 3-0",generik:"Benang Non-Absorbable Nylon 3-0",golongan:"BMHP – Benang Bedah",kategori:"Bebas",bentuk:"Benang Bedah Non-Absorbable",kekuatan:"3-0",indikasi:"Jahit kulit wajah, tangan, area estetik",dosis:"Angkat jahitan 5-7 hari"},
+  {nama:"Benang Silk Non-Absorbable 2-0",generik:"Benang Sutra Non-Absorbable 2-0",golongan:"BMHP – Benang Bedah",kategori:"Bebas",bentuk:"Benang Bedah Non-Absorbable",kekuatan:"2-0",indikasi:"Ligasi pembuluh darah, jahit mukosa, tindakan bedah umum",dosis:"Sekali pakai per set"},
+  {nama:"Blade Scalpel No. 10",generik:"Pisau Bedah / Blade No. 10",golongan:"BMHP – Instrumen Bedah",kategori:"Bebas",bentuk:"Blade",kekuatan:"No. 10",indikasi:"Insisi besar pada bedah umum, insisi kulit dewasa",dosis:"Sekali pakai; buang ke safety box"},
+  {nama:"Blade Scalpel No. 11",generik:"Pisau Bedah / Blade No. 11",golongan:"BMHP – Instrumen Bedah",kategori:"Bebas",bentuk:"Blade",kekuatan:"No. 11",indikasi:"Insisi drainase abses, puncture, insisi presisi",dosis:"Sekali pakai"},
+  {nama:"Blade Scalpel No. 15",generik:"Pisau Bedah / Blade No. 15",golongan:"BMHP – Instrumen Bedah",kategori:"Bebas",bentuk:"Blade",kekuatan:"No. 15",indikasi:"Insisi bedah halus: kulit wajah, anak, biopsi",dosis:"Sekali pakai"},
+  {nama:"Stapler Kulit (Skin Stapler) 35W",generik:"Stapler Luka Kulit",golongan:"BMHP – Instrumen Bedah",kategori:"Bebas",bentuk:"Skin Stapler",kekuatan:"35 klip/buah",indikasi:"Penutupan luka insisi panjang yang cepat pada kulit kepala, perut, punggung",dosis:"Sekali pakai; lepas klip setelah 7-14 hari"},
+  {nama:"Stapler Remover",generik:"Pengangkat Klip Stapler",golongan:"BMHP – Instrumen Bedah",kategori:"Bebas",bentuk:"Stapler Remover",kekuatan:"Per buah",indikasi:"Pengangkatan klip stapler kulit",dosis:"Sekali pakai"},
+
+  // ── BMHP – MONITORING & DIAGNOSTIK ──
+  {nama:"Lancet / Pen Lancet",generik:"Lanset / Jarum Lancet",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Lancet",kekuatan:"28-30G",indikasi:"Pengambilan darah kapiler: GDS, Hb meter, neonatal screening",dosis:"Sekali pakai; buang ke safety box"},
+  {nama:"Strip Glukosa Darah",generik:"Test Strip Gula Darah",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Test Strip",kekuatan:"Per strip",indikasi:"Monitoring kadar glukosa darah kapiler (DM, ICU, perioperatif)",dosis:"Sekali pakai per pengukuran"},
+  {nama:"Urine Dipstick 10 Parameter",generik:"Strip Urin 10 Parameter",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Test Strip Urin",kekuatan:"10 parameter",indikasi:"Urinalisis cepat: protein, glukosa, leukosit, nitrit, pH, berat jenis, keton, bilirubin, urobilinogen, darah",dosis:"Sekali pakai per pengukuran"},
+  {nama:"Tabung Darah EDTA (Ungu) 3ml",generik:"Vacutainer EDTA 3ml",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Tabung Vacutainer",kekuatan:"3 ml / EDTA K3",indikasi:"Pemeriksaan darah rutin (CBC), HbA1c, golongan darah, crossmatch",dosis:"Sekali pakai"},
+  {nama:"Tabung Darah Merah (Non-Additive) 5ml",generik:"Vacutainer Serum 5ml",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Tabung Vacutainer",kekuatan:"5 ml / tanpa antikoagulan",indikasi:"Kimia darah, serologi, imunologi (serum)",dosis:"Sekali pakai"},
+  {nama:"Tabung Darah Hijau (Heparin Li) 3ml",generik:"Vacutainer Lithium Heparin 3ml",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Tabung Vacutainer",kekuatan:"3 ml / Li-Heparin",indikasi:"Analisis gas darah, kimia plasma cepat",dosis:"Sekali pakai"},
+  {nama:"Tabung Darah Biru (Sitrat) 3ml",generik:"Vacutainer Sodium Citrate 3ml",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Tabung Vacutainer",kekuatan:"3 ml / Na Sitrat 3.2%",indikasi:"Pemeriksaan hemostasis: PT, APTT, fibrinogen, D-dimer",dosis:"Sekali pakai; isi tepat garis tanda"},
+  {nama:"Tabung Darah ABG (Gas Darah)",generik:"Syringe Heparin ABG 1ml",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"ABG Syringe",kekuatan:"1 ml / heparin kering",indikasi:"Analisis gas darah arteri (pH, pO₂, pCO₂, HCO₃, SpO₂)",dosis:"Sekali pakai; kirim segera ke lab (max 15 menit tanpa es)"},
+  {nama:"Blood Culture Bottle (Aerob)",generik:"Botol Kultur Darah Aerob",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Kultur Botol",kekuatan:"Per botol / 8-10 ml darah",indikasi:"Diagnosis bakteremia dan sepsis (kuman aerob)",dosis:"Ambil 2-3 set dari lokasi berbeda sebelum antibiotik"},
+  {nama:"Blood Culture Bottle (Anaerob)",generik:"Botol Kultur Darah Anaerob",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Kultur Botol",kekuatan:"Per botol / 8-10 ml darah",indikasi:"Diagnosis bakteremia anaerob, abses, infeksi intra-abdomen",dosis:"Pasangkan dengan botol aerob; ambil sebelum antibiotik"},
+  {nama:"Urine Container Steril 120ml",generik:"Pot Urin Steril 120ml",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Container Steril",kekuatan:"120 ml",indikasi:"Pengambilan spesimen urin midstream (MSU) untuk kultur dan urinalisis",dosis:"Sekali pakai; kirim ke lab dalam 1 jam"},
+  {nama:"Nasopharyngeal Swab",generik:"Swab Nasofaring",golongan:"BMHP – Diagnostik & Monitoring",kategori:"Bebas",bentuk:"Swab",kekuatan:"Per buah",indikasi:"Pengambilan spesimen nasofaring: PCR COVID-19/flu, rapid antigen, kultur",dosis:"Sekali pakai; masukkan ke media transport"},
+  {nama:"Catheter Tip Syringe 60ml",generik:"Spuit Irigasi 60ml",golongan:"BMHP – Perawatan",kategori:"Bebas",bentuk:"Syringe Irigasi",kekuatan:"60 ml / ujung konus",indikasi:"Irigasi luka, lavage lambung via NGT, irigasi buli via kateter",dosis:"Sekali pakai atau bersihkan bila digunakan ulang"},
+  {nama:"Safety Box / Sharp Container 5L",generik:"Kotak Pengaman Benda Tajam",golongan:"BMHP – Pengelolaan Limbah",kategori:"Bebas",bentuk:"Safety Box",kekuatan:"5 liter",indikasi:"Pembuangan jarum, lancet, blade, dan benda tajam medis",dosis:"Ganti bila 3/4 penuh; tutup dan tandai sebelum dibuang"},
+];
+
+
+
+// ── STATE ──
+let rowCount = 0;
+let activeDropdown = null;
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('tgl_resep').valueAsDate = new Date();
+  tambahBaris();
+  tambahBaris();
+  tambahBaris();
+});
+
+// ── ADD ROW ──
+function tambahBaris() {
+  rowCount++;
+  const tbody = document.getElementById('resep-tbody');
+  const tr = document.createElement('tr');
+  tr.id = `row-${rowCount}`;
+  tr.dataset.obat = '';
+  tr.innerHTML = `
+    <td>${rowCount}</td>
+    <td>
+      <div class="autocomplete-wrap" id="wrap-${rowCount}">
+        <input type="text"
+          id="obat-input-${rowCount}"
+          placeholder="Ketik nama obat..."
+          autocomplete="off"
+          oninput="onSearch(${rowCount}, this)"
+          onkeydown="onKeyDown(event, ${rowCount})"
+          onfocus="onSearch(${rowCount}, this)"
+          onblur="delayClose(${rowCount})"
+        >
+        <div class="dropdown" id="dd-${rowCount}"></div>
+      </div>
+    </td>
+    <td><div class="auto-cell empty" id="kekuatan-${rowCount}">—</div></td>
+    <td><div class="auto-cell empty" id="bentuk-${rowCount}">—</div></td>
+    <td><input class="input-sm" type="number" min="1" id="jumlah-${rowCount}" placeholder="0"></td>
+    <td><div class="auto-cell empty" id="dosis-${rowCount}">—</div></td>
+    <td><input class="input-ket" type="text" id="ket-${rowCount}" placeholder="Keterangan..."></td>
+    <td><button class="btn-del" onclick="hapusBaris(${rowCount})" title="Hapus baris">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  updateBadge();
+}
+
+// ── SEARCH ──
+function onSearch(id, input) {
+  const q = input.value.trim().toLowerCase();
+  const dd = document.getElementById(`dd-${id}`);
+
+  if (q.length === 0) {
+    // tampilkan semua saat kosong & fokus
+    if (document.activeElement === input) renderDropdown(id, OBAT, q);
+    else closeDropdown(id);
+    return;
+  }
+
+  const results = OBAT.filter(o =>
+    o.nama.toLowerCase().includes(q) ||
+    o.generik.toLowerCase().includes(q) ||
+    o.golongan.toLowerCase().includes(q)
+  ).slice(0, 12);
+
+  renderDropdown(id, results, q);
+}
+
+function renderDropdown(id, items, q) {
+  const dd = document.getElementById(`dd-${id}`);
+  if (items.length === 0) {
+    dd.innerHTML = `<div class="dropdown-empty">Obat tidak ditemukan 🔍</div>`;
+  } else {
+    dd.innerHTML = items.map((o,i) => {
+      const hl = q ? highlightMatch(o.nama, q) : o.nama;
+      const tagClass = o.golongan.startsWith('BMHP') ? 'bmhp' : o.kategori === 'Keras' ? 'keras' : o.kategori === 'Bebas Terbatas' ? 'terbatas' : 'bebas';
+      return `<div class="dropdown-item" data-idx="${i}" onmousedown="pilihObat(${id}, '${escStr(o.nama)}')">
+        <div class="drug-name">${hl}</div>
+        <div class="drug-meta">
+          <span class="tag">${o.bentuk}</span>
+          <span class="tag">${o.kekuatan}</span>
+          <span class="tag ${tagClass}">${o.kategori}</span>
+          <span>${o.golongan}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  dd.classList.add('open');
+  activeDropdown = id;
+}
+
+function highlightMatch(text, q) {
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function escStr(s) { return s.replace(/'/g, "\\'"); }
+
+function closeDropdown(id) {
+  const dd = document.getElementById(`dd-${id}`);
+  if (dd) dd.classList.remove('open');
+}
+
+function delayClose(id) {
+  setTimeout(() => closeDropdown(id), 200);
+}
+
+// ── PILIH OBAT ──
+function pilihObat(rowId, namaObat) {
+  const obat = OBAT.find(o => o.nama === namaObat);
+  if (!obat) return;
+
+  const input = document.getElementById(`obat-input-${rowId}`);
+  input.value = obat.nama;
+  input.classList.add('has-value');
+  closeDropdown(rowId);
+
+  // isi auto cells
+  setAutoCell(`kekuatan-${rowId}`, obat.kekuatan);
+  setAutoCell(`bentuk-${rowId}`, obat.bentuk);
+  setAutoCell(`dosis-${rowId}`, obat.dosis);
+
+  updateBadge();
+}
+
+function setAutoCell(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = val;
+  el.classList.remove('empty');
+}
+
+// ── KEYBOARD NAV ──
+function onKeyDown(e, id) {
+  const dd = document.getElementById(`dd-${id}`);
+  if (!dd.classList.contains('open')) return;
+  const items = dd.querySelectorAll('.dropdown-item');
+  let cur = dd.querySelector('.dropdown-item.active');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (!cur) { items[0]?.classList.add('active'); }
+    else { cur.classList.remove('active'); (cur.nextElementSibling || items[0]).classList.add('active'); }
+    dd.querySelector('.active')?.scrollIntoView({block:'nearest'});
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!cur) { items[items.length-1]?.classList.add('active'); }
+    else { cur.classList.remove('active'); (cur.previousElementSibling || items[items.length-1]).classList.add('active'); }
+    dd.querySelector('.active')?.scrollIntoView({block:'nearest'});
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (cur) {
+      const namaObat = OBAT.find(o => highlightMatch(o.nama,'') && cur.querySelector('.drug-name').textContent.includes(o.nama))?.nama
+        || cur.querySelector('.drug-name').textContent.trim();
+      pilihObat(id, namaObat);
+    }
+  } else if (e.key === 'Escape') {
+    closeDropdown(id);
+  }
+}
+
+// ── HAPUS BARIS ──
+function hapusBaris(id) {
+  const tr = document.getElementById(`row-${id}`);
+  if (tr) tr.remove();
+  updateBadge();
+}
+
+// ── BADGE ──
+function updateBadge() {
+  const rows = document.querySelectorAll('#resep-tbody tr');
+  const filled = [...rows].filter(r => {
+    const inp = r.querySelector('input[id^="obat-input-"]');
+    return inp && inp.value.trim().length > 0;
+  }).length;
+  document.getElementById('jumlah-obat-badge').textContent = `${filled} OBAT`;
+}
+
+// ── RESET ──
+function resetForm() {
+  if (!confirm('Reset semua data form resep?')) return;
+  document.querySelectorAll('input:not([type=date]), select, textarea').forEach(el => {
+    if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  document.getElementById('resep-tbody').innerHTML = '';
+  rowCount = 0;
+  document.getElementById('tgl_resep').valueAsDate = new Date();
+  tambahBaris(); tambahBaris(); tambahBaris();
+  updateBadge();
+  showToast('Form berhasil direset');
+}
+
+// ── SIMPAN ──
+function simpanResep() {
+  const nama = document.getElementById('nama_pasien').value.trim();
+  if (!nama) { alert('Nama pasien harus diisi terlebih dahulu.'); return; }
+  showToast(`✅ Resep untuk ${nama} berhasil disimpan`);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// close dropdown when click outside
+document.addEventListener('click', e => {
+  if (!e.target.closest('.autocomplete-wrap')) {
+    document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+  }
+});
+</script>
+</body>
+</html>
